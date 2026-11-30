@@ -18,6 +18,10 @@ type Strings = {
   field: string;
   review: string;
   reviewRound: string;
+  myWords: string;
+  addToMyWords: string;
+  myWordsFull: string;
+  saveWordFailed: string;
   start: string;
   quit: string;
   progress: string;
@@ -26,7 +30,7 @@ type Strings = {
   next: string;
   results: string;
   score: string;
-  missedWords: string;
+  roundWords: string;
   allCorrect: string;
   playAgain: string;
   changeSettings: string;
@@ -43,6 +47,10 @@ export const STRINGS: Record<UiLang, Strings> = {
     field: "Ala",
     review: "Kertaa virheet",
     reviewRound: "Kertaus",
+    myWords: "Omat sanat",
+    addToMyWords: "Lisää omiin sanoihin",
+    myWordsFull: "Omat sanat on täynnä (500 sanaa).",
+    saveWordFailed: "Sanan tallennus epäonnistui.",
     start: "Aloita",
     quit: "Lopeta",
     progress: "Edistyminen",
@@ -51,7 +59,7 @@ export const STRINGS: Record<UiLang, Strings> = {
     next: "Seuraava",
     results: "Tulokset",
     score: "Tulos",
-    missedWords: "Väärät vastaukset",
+    roundWords: "Kierroksen sanat",
     allCorrect: "Kaikki oikein!",
     playAgain: "Pelaa uudelleen",
     changeSettings: "Vaihda asetuksia",
@@ -66,6 +74,10 @@ export const STRINGS: Record<UiLang, Strings> = {
     field: "Field",
     review: "Review missed words",
     reviewRound: "Review",
+    myWords: "My words",
+    addToMyWords: "Add to my words",
+    myWordsFull: "My words is full (500 words).",
+    saveWordFailed: "Couldn't save the word.",
     start: "Start",
     quit: "Quit",
     progress: "Progress",
@@ -74,7 +86,7 @@ export const STRINGS: Record<UiLang, Strings> = {
     next: "Next",
     results: "Results",
     score: "Score",
-    missedWords: "Missed words",
+    roundWords: "Words in this round",
     allCorrect: "All correct!",
     playAgain: "Play again",
     changeSettings: "Change settings",

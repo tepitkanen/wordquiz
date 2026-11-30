@@ -6,6 +6,7 @@ describe("roundLevelLabel", () => {
     expect(roundLevelLabel("easy")).toEqual({ fi: "Helppo", en: "Easy" });
     expect(roundLevelLabel("food-medium")).toEqual({ fi: "Ruoka · Keskitaso", en: "Food · Medium" });
     expect(roundLevelLabel("review")).toEqual({ fi: "Kertaus", en: "Review" });
+    expect(roundLevelLabel("my-words")).toEqual({ fi: "Omat sanat", en: "My words" });
     expect(roundLevelLabel("literary")).toEqual({ fi: "Muu", en: "Other" });
   });
 });
@@ -25,11 +26,12 @@ describe("summarizeLevels", () => {
     ]);
   });
 
-  it("sorts by direction, then level order, review and unknown last", () => {
+  it("sorts by direction, then level order, review, My words and unknown last", () => {
     const result = summarizeLevels([
       row("en-fi", "easy", 1, 5, 10),
       row("fi-en", "old-level", 1, 5, 10),
       row("fi-en", "review", 1, 5, 10),
+      row("fi-en", "my-words", 1, 5, 10),
       row("fi-en", "food-easy", 1, 5, 10),
       row("fi-en", "hard", 1, 5, 10),
       row("fi-en", "easy", 1, 5, 10),
@@ -39,6 +41,7 @@ describe("summarizeLevels", () => {
       "fi-en Food · Easy",
       "fi-en Hard",
       "fi-en Review",
+      "fi-en My words",
       "fi-en Other",
       "en-fi Easy",
     ]);

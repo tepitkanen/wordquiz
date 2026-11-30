@@ -1,12 +1,19 @@
 import { DIRECTION_LABELS, type Direction } from "@/lib/quiz";
+import type { ReviewPair } from "@/lib/progress";
 import { formatPlayedAt, roundLevelLabel, type LevelStats } from "@/lib/stats";
 import { Bi } from "../Bi";
 import { DeleteMyData } from "./DeleteMyData";
+import { MyWordsList } from "./MyWordsList";
 
 export type RecentRound = { direction: Direction; level: string; score: number; total: number; playedAt: Date };
 export type MostMissed = { direction: Direction; en: string; fi: string; missCount: number };
 
-export type StatsData = { levels: LevelStats[]; recent: RecentRound[]; missed: MostMissed[] };
+export type StatsData = {
+  levels: LevelStats[];
+  recent: RecentRound[];
+  missed: MostMissed[];
+  saved: ReviewPair[];
+};
 
 const card = "rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800";
 const th = "px-2 py-2 font-semibold";
@@ -14,7 +21,7 @@ const td = "px-2 py-2";
 const muted = "text-slate-600 dark:text-slate-400";
 
 /** The signed-in stats page body. Bilingual: no quiz direction is known here. */
-export function StatsView({ levels, recent, missed }: StatsData) {
+export function StatsView({ levels, recent, missed, saved }: StatsData) {
   return (
     <div className="flex flex-col gap-10">
       <section aria-labelledby="stats-levels" className="flex flex-col gap-3">
@@ -126,6 +133,13 @@ export function StatsView({ levels, recent, missed }: StatsData) {
             ))}
           </ul>
         )}
+      </section>
+
+      <section aria-labelledby="stats-my-words" className="flex flex-col gap-3">
+        <h2 id="stats-my-words" className="text-xl font-semibold">
+          <Bi fi="Omat sanat" en="My words" /> ({saved.length})
+        </h2>
+        <MyWordsList initial={saved} />
       </section>
 
       <section aria-labelledby="stats-delete" className="flex flex-col items-start gap-3">

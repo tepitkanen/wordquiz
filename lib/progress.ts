@@ -9,11 +9,18 @@ const MAX_ANSWERS = 10;
 
 /** A review round mixes words from several levels; each word keeps its own level. */
 export const REVIEW = "review";
-export type RoundLevel = Level | typeof REVIEW;
+/** A "My words" round: the user's starred words, which can come from any list. */
+export const MY_WORDS = "my-words";
+export type RoundLevel = Level | typeof REVIEW | typeof MY_WORDS;
+/** Rounds whose words can come from any list. */
+const isMixed = (level: string) => level === REVIEW || level === MY_WORDS;
+
+/** The most words a user can star into "My words". */
+export const MAX_SAVED_WORDS = 500;
 
 export type Answer = WordPair & { correct: boolean };
 export type RoundInput = { direction: Direction; level: RoundLevel; answers: Answer[] };
-/** A word on the review list, with the level its word list belongs to. */
+/** A word on the review list or in "My words", with the level its word list belongs to. */
 export type ReviewPair = { en: string; fi: string; level: Level };
 
 /** Maps a question back to its word pair (prompt is in the "from" language). */
@@ -61,15 +68,15 @@ export function levelOfPair(pair: Pick<WordPair, "en" | "fi">): Level | null {
 }
 
 /**
- * Validates untrusted saveRound input: a known direction and level (or "review"),
- * 1–10 answers, each a distinct word from that level's list (any list for a review
- * round). Returns null if anything is off.
+ * Validates untrusted saveRound input: a known direction and level (or "review" /
+ * "my-words"), 1–10 answers, each a distinct word from that level's list (any list
+ * for a review or My words round). Returns null if anything is off.
  */
 export function parseRoundInput(input: unknown): RoundInput | null {
   if (typeof input !== "object" || input === null) return null;
   const { direction, level, answers } = input as Record<string, unknown>;
   if (typeof direction !== "string" || !(DIRECTIONS as readonly string[]).includes(direction)) return null;
-  if (typeof level !== "string" || (level !== REVIEW && !Object.hasOwn(LEVELS, level))) return null;
+  if (typeof level !== "string" || (!isMixed(level) && !Object.hasOwn(LEVELS, level))) return null;
   if (!Array.isArray(answers) || answers.length === 0 || answers.length > MAX_ANSWERS) return null;
 
   const seen = new Set<string>();
@@ -80,9 +87,21 @@ export function parseRoundInput(input: unknown): RoundInput | null {
     if (typeof en !== "string" || typeof fi !== "string" || typeof correct !== "boolean") return null;
     const key = pairKey({ en, fi });
     const wordLevel = levelOfPair({ en, fi });
-    if (!wordLevel || (level !== REVIEW && wordLevel !== level) || seen.has(key)) return null;
+    if (!wordLevel || (!isMixed(level) && wordLevel !== level) || seen.has(key)) return null;
     seen.add(key);
     parsed.push({ en, fi, correct });
   }
   return { direction: direction as Direction, level: level as RoundLevel, answers: parsed };
+}
+
+/**
+ * Validates an untrusted word for "My words": an en+fi pair from a current list.
+ * The level is looked up here, not taken from the client.
+ */
+export function parseSavedWordInput(input: unknown): ReviewPair | null {
+  if (typeof input !== "object" || input === null) return null;
+  const { en, fi } = input as Record<string, unknown>;
+  if (typeof en !== "string" || typeof fi !== "string") return null;
+  const level = levelOfPair({ en, fi });
+  return level ? { en, fi, level } : null;
 }

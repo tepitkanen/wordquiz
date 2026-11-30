@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LEVELS } from "./levels";
-import { levelOfPair, nextMissedState, parseRoundInput, toPair } from "./progress";
+import { levelOfPair, nextMissedState, parseRoundInput, parseSavedWordInput, toPair } from "./progress";
 
 describe("toPair", () => {
   it("maps a question back to its en/fi pair in both directions", () => {
@@ -103,5 +103,41 @@ describe("review rounds", () => {
   it("still rejects unknown words in a review round", () => {
     const input = { direction: "fi-en", level: "review", answers: [{ en: "dog", fi: "kissa", correct: true }] };
     expect(parseRoundInput(input)).toBeNull();
+  });
+});
+
+describe("My words", () => {
+  const easyWord = LEVELS.easy.words[0];
+  const foodWord = LEVELS["food-hard"].words[0];
+
+  it("accepts words from different levels in a My words round", () => {
+    const input = {
+      direction: "en-fi",
+      level: "my-words",
+      answers: [
+        { en: easyWord.en, fi: easyWord.fi, correct: true },
+        { en: foodWord.en, fi: foodWord.fi, correct: false },
+      ],
+    };
+    expect(parseRoundInput(input)).toEqual(input);
+  });
+
+  it("validates a word to star and looks up its level", () => {
+    expect(parseSavedWordInput({ en: foodWord.en, fi: foodWord.fi })).toEqual({
+      en: foodWord.en,
+      fi: foodWord.fi,
+      level: "food-hard",
+    });
+    // A level sent by the client is ignored, not trusted.
+    expect(parseSavedWordInput({ en: easyWord.en, fi: easyWord.fi, level: "hard" })).toMatchObject({
+      level: "easy",
+    });
+  });
+
+  it("rejects unknown words and bad input", () => {
+    expect(parseSavedWordInput({ en: "dog", fi: "kissa" })).toBeNull();
+    expect(parseSavedWordInput({ en: easyWord.en })).toBeNull();
+    expect(parseSavedWordInput(null)).toBeNull();
+    expect(parseSavedWordInput("dog")).toBeNull();
   });
 });

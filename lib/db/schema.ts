@@ -109,3 +109,19 @@ export const missedWord = pgTable(
   },
   (table) => [primaryKey({ columns: [table.userId, table.direction, table.en, table.fi] })],
 );
+
+// "My words": a user's starred words from the built-in lists, shared by both
+// directions. Capped at MAX_SAVED_WORDS (lib/progress.ts) by the server action.
+export const savedWord = pgTable(
+  "saved_word",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    level: text("level").notNull(),
+    en: text("en").notNull(),
+    fi: text("fi").notNull(),
+    addedAt: timestamp("added_at").defaultNow().notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.en, table.fi] })],
+);

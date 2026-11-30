@@ -15,6 +15,13 @@
       "when": 1795720733360,
       "tag": "0001_empty_psynapse",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796066231194,
+      "tag": "0002_marvelous_nekra",
+      "breakpoints": true
     }
   ]
 }

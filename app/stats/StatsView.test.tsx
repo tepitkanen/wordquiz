@@ -1,12 +1,20 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { StatsView } from "./StatsView";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 vi.mock("../actions/account", () => ({ deleteMyData: vi.fn() }));
 vi.mock("@/lib/auth-client", () => ({ authClient: { signOut: vi.fn() } }));
+vi.mock("@/app/actions/words", () => ({
+  getSavedWords: vi.fn(() => Promise.resolve([])),
+  setSavedWord: vi.fn(),
+}));
 
-const empty = { levels: [], recent: [], missed: [] };
+import { setSavedWord } from "@/app/actions/words";
+import { LEVELS } from "@/lib/levels";
+
+const empty = { levels: [], recent: [], missed: [], saved: [] };
 
 describe("StatsView", () => {
   it("shows empty states and the delete button with no data", () => {
@@ -34,6 +42,7 @@ describe("StatsView", () => {
           { direction: "fi-en", en: "dog", fi: "koira", missCount: 3 },
           { direction: "en-fi", en: "cat", fi: "kissa", missCount: 1 },
         ]}
+        saved={[]}
       />,
     );
 
@@ -56,5 +65,30 @@ describe("StatsView", () => {
     expect(within(missed[0]).getByText("koira")).toHaveAttribute("lang", "fi");
     expect(missed[1]).toHaveTextContent("cat → kissa");
     expect(missed[0]).toHaveTextContent("3 × wrong");
+  });
+
+  it("lists My words with stars that unstar and re-star a word", async () => {
+    const user = userEvent.setup();
+    vi.mocked(setSavedWord).mockResolvedValue("ok");
+    const w = LEVELS.easy.words[0];
+    render(<StatsView {...empty} saved={[{ en: w.en, fi: w.fi, level: "easy" }]} />);
+
+    const section = screen.getByRole("region", { name: /My words \(1\)/ });
+    expect(within(section).getByRole("listitem")).toHaveTextContent(`${w.fi} / ${w.en}`);
+    const star = within(section).getByRole("button", { name: `Omat sanat / My words: ${w.fi}` });
+    expect(star).toHaveAttribute("aria-pressed", "true");
+
+    await user.click(star);
+    expect(star).toHaveAttribute("aria-pressed", "false");
+    expect(setSavedWord).toHaveBeenLastCalledWith({ en: w.en, fi: w.fi }, false);
+    // The row stays, so the word can be starred again.
+    await user.click(star);
+    expect(star).toHaveAttribute("aria-pressed", "true");
+    expect(setSavedWord).toHaveBeenLastCalledWith({ en: w.en, fi: w.fi }, true);
+  });
+
+  it("says how to add words when My words is empty", () => {
+    render(<StatsView {...empty} />);
+    expect(screen.getByText(/clicking the star next to the words during a quiz/)).toBeInTheDocument();
   });
 });

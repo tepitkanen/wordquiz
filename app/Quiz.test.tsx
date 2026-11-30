@@ -6,6 +6,10 @@ vi.mock("@/app/actions/progress", () => ({
   saveRound: vi.fn(() => Promise.resolve()),
   getReviewWords: vi.fn(() => Promise.resolve([])),
 }));
+vi.mock("@/app/actions/words", () => ({
+  getSavedWords: vi.fn(() => Promise.resolve([])),
+  setSavedWord: vi.fn(() => Promise.resolve("ok")),
+}));
 vi.mock("@/lib/auth-client", () => ({ authClient: { useSession: vi.fn() } }));
 vi.mock("@/lib/quiz", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/quiz")>();
@@ -13,6 +17,7 @@ vi.mock("@/lib/quiz", async (importOriginal) => {
 });
 
 import { getReviewWords, saveRound } from "@/app/actions/progress";
+import { getSavedWords, setSavedWord } from "@/app/actions/words";
 import { LEVELS } from "@/lib/levels";
 import { authClient } from "@/lib/auth-client";
 import { buildRound, type Direction } from "@/lib/quiz";
@@ -32,6 +37,8 @@ const mockedBuild = vi.mocked(buildRound);
 
 const mockedSave = vi.mocked(saveRound);
 const mockedReview = vi.mocked(getReviewWords);
+const mockedGetSaved = vi.mocked(getSavedWords);
+const mockedSetSaved = vi.mocked(setSavedWord);
 function setSignedIn(signedIn: boolean) {
   vi.mocked(authClient.useSession).mockReturnValue({
     data: signedIn ? { user: { id: "u1", name: "Maija" } } : null,
@@ -45,6 +52,10 @@ beforeEach(() => {
   mockedSave.mockClear();
   mockedReview.mockReset();
   mockedReview.mockResolvedValue([]);
+  mockedGetSaved.mockReset();
+  mockedGetSaved.mockResolvedValue([]);
+  mockedSetSaved.mockReset();
+  mockedSetSaved.mockResolvedValue("ok");
   setSignedIn(false);
 });
 
@@ -105,7 +116,7 @@ describe("start screen", () => {
       await user.click(screen.getByRole("button", { name: i === 9 ? "Tulokset" : "Seuraava" }));
     }
     expect(screen.getByRole("heading", { name: "Tulos" })).toBeInTheDocument();
-    expect(screen.getByText("Väärät vastaukset")).toBeInTheDocument();
+    expect(screen.getByText("Kierroksen sanat")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Pelaa uudelleen" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Vaihda asetuksia" })).toBeInTheDocument();
     expect(screen.queryByText(/Results|Play again|Missed words/)).not.toBeInTheDocument();
@@ -301,16 +312,21 @@ describe("question screen", () => {
 });
 
 describe("result screen", () => {
-  it("shows score and missed words after 10 questions", async () => {
+  it("shows the score and every word of the round, with the wrong choices", async () => {
     const user = await startQuiz();
     await playRound(user, [2, 5]);
     expect(screen.getByText("8 / 10")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Words in this round" })).toBeInTheDocument();
     const items = screen.getAllByRole("listitem");
-    expect(items).toHaveLength(2);
-    expect(within(items[0]).getByText("p2")).toBeInTheDocument();
-    expect(within(items[0]).getByText(/✗ a2/)).toBeInTheDocument();
-    expect(within(items[0]).getByText(/✓ c2/)).toBeInTheDocument();
-    expect(within(items[1]).getByText("p5")).toBeInTheDocument();
+    expect(items).toHaveLength(10);
+    expect(within(items[2]).getByText("p2")).toBeInTheDocument();
+    expect(within(items[2]).getByText(/✗ a2/)).toBeInTheDocument();
+    expect(within(items[2]).getByText(/✓ c2/)).toBeInTheDocument();
+    // A right answer shows only the correct word.
+    expect(items[0]).toHaveTextContent("p0✓ c0");
+    expect(within(items[0]).queryByText(/✗/)).toBeNull();
+    // Guests get no stars.
+    expect(within(items[0]).queryByRole("button")).toBeNull();
   });
 
   it("shows the all-correct message on a perfect round", async () => {
@@ -318,7 +334,7 @@ describe("result screen", () => {
     await playRound(user, []);
     expect(screen.getByText("10 / 10")).toBeInTheDocument();
     expect(screen.getByText(/All correct!/)).toBeInTheDocument();
-    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(10);
   });
 
   it("Play again resets the round with the same settings", async () => {
@@ -583,5 +599,141 @@ describe("review mode, Play again", () => {
     expect(screen.queryByRole("button", { name: /Play again/ })).toBeNull();
     await act(async () => releaseRefresh());
     expect(screen.getByRole("button", { name: /Play again/ })).toBeInTheDocument();
+  });
+});
+
+describe("My words", () => {
+  // Real words, so stars and buildReviewRound find them in their lists.
+  const w = [LEVELS.easy.words[0], LEVELS.easy.words[1], LEVELS["food-hard"].words[0]];
+  const pair = (i: number) => ({ en: w[i].en, fi: w[i].fi });
+  const saved = (i: number) => ({ ...pair(i), level: i === 2 ? ("food-hard" as const) : ("easy" as const) });
+  // en-fi round of the two easy words; the correct answer is option 1.
+  function realRound() {
+    return [0, 1].map((i) => ({ prompt: w[i].en, correct: w[i].fi, options: [w[i].fi, "x", "y", "z"] }));
+  }
+  const star = (word: string) => screen.queryByRole("button", { name: `Add to my words: ${word}` });
+
+  it("shows no stars or My words button to guests and doesn't ask the server", async () => {
+    mockedGetSaved.mockResolvedValue([saved(0)]);
+    mockedBuild.mockImplementation(realRound);
+    const user = await startQuiz();
+    await user.keyboard("1");
+    expect(star(w[0].en)).toBeNull();
+    expect(mockedGetSaved).not.toHaveBeenCalled();
+  });
+
+  it("shows the star next to the word only after answering", async () => {
+    setSignedIn(true);
+    mockedBuild.mockImplementation(realRound);
+    const user = await startQuiz();
+    expect(star(w[0].en)).toBeNull();
+    await user.keyboard("1");
+    const button = star(w[0].en)!;
+    expect(button).toHaveAttribute("aria-pressed", "false");
+    expect(within(button).getByText(w[0].en)).toHaveAttribute("lang", "en");
+  });
+
+  it("stars a word at once and saves it", async () => {
+    setSignedIn(true);
+    mockedBuild.mockImplementation(realRound);
+    const user = await startQuiz();
+    await user.keyboard("1");
+    await user.click(star(w[0].en)!);
+    expect(star(w[0].en)).toHaveAttribute("aria-pressed", "true");
+    expect(mockedSetSaved).toHaveBeenCalledWith(pair(0), true);
+  });
+
+  it("reverts the star and says why when the list is full", async () => {
+    setSignedIn(true);
+    mockedBuild.mockImplementation(realRound);
+    mockedSetSaved.mockResolvedValue("full");
+    const user = await startQuiz();
+    await user.keyboard("1");
+    await user.click(star(w[0].en)!);
+    await vi.waitFor(() => expect(star(w[0].en)).toHaveAttribute("aria-pressed", "false"));
+    expect(screen.getByText("My words is full (500 words).")).toBeInTheDocument();
+  });
+
+  it("reverts the star when saving fails", async () => {
+    setSignedIn(true);
+    mockedBuild.mockImplementation(realRound);
+    mockedGetSaved.mockResolvedValue([saved(0)]);
+    mockedSetSaved.mockRejectedValue(new Error("offline"));
+    const user = await startQuiz();
+    await user.keyboard("1");
+    const button = star(w[0].en)!;
+    expect(button).toHaveAttribute("aria-pressed", "true");
+    await user.click(button);
+    expect(mockedSetSaved).toHaveBeenCalledWith(pair(0), false);
+    await screen.findByText("Couldn't save the word.");
+    expect(button).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("doesn't let a late failure undo a newer click", async () => {
+    setSignedIn(true);
+    mockedBuild.mockImplementation(realRound);
+    let failFirst!: () => void;
+    mockedSetSaved
+      .mockImplementationOnce(() => new Promise((_, reject) => (failFirst = () => reject(new Error("offline")))))
+      .mockResolvedValue("ok");
+    const user = await startQuiz();
+    await user.keyboard("1");
+    const button = star(w[0].en)!;
+    await user.click(button); // star (will fail later)
+    await user.click(button); // unstar (succeeds)
+    expect(button).toHaveAttribute("aria-pressed", "false");
+    await act(async () => failFirst());
+    // The stale failure is ignored: no error message, and the newer state stays.
+    expect(button).toHaveAttribute("aria-pressed", "false");
+    expect(screen.queryByText("Couldn't save the word.")).toBeNull();
+  });
+
+  it("puts a star by every word on the result screen", async () => {
+    setSignedIn(true);
+    mockedBuild.mockImplementation(realRound);
+    mockedGetSaved.mockResolvedValue([saved(1)]);
+    const user = await startQuiz();
+    await user.keyboard("1");
+    await user.click(screen.getByRole("button", { name: /Next/ }));
+    await user.keyboard("2");
+    await user.click(screen.getByRole("button", { name: /Results/ }));
+    expect(star(w[0].en)).toHaveAttribute("aria-pressed", "false");
+    expect(star(w[1].en)).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("shows the count and plays a round of the starred words", async () => {
+    setSignedIn(true);
+    mockedGetSaved.mockResolvedValue([saved(0), saved(2)]);
+    const user = userEvent.setup();
+    render(<Quiz direction="en-fi" />);
+    await user.click(await screen.findByRole("button", { name: "My words (2)" }));
+
+    expect(screen.getByText("1 / 2 · My words")).toBeInTheDocument();
+    const prompts: string[] = [];
+    for (let i = 0; i < 2; i++) {
+      const prompt = screen.getByRole("heading", { level: 1 }).textContent!;
+      prompts.push(prompt);
+      await user.click(screen.getByRole("button", { name: w.find((x) => x.en === prompt)!.fi }));
+      await user.click(screen.getByRole("button", { name: i === 1 ? /Results/ : /Next/ }));
+    }
+    expect(prompts.sort()).toEqual([w[0].en, w[2].en].sort());
+    expect(mockedSave).toHaveBeenCalledWith({
+      direction: "en-fi",
+      level: "my-words",
+      answers: expect.arrayContaining([
+        { ...pair(0), correct: true },
+        { ...pair(2), correct: true },
+      ]),
+    });
+    // Play again starts another My words round.
+    await user.click(screen.getByRole("button", { name: /Play again/ }));
+    expect(screen.getByText("1 / 2 · My words")).toBeInTheDocument();
+  });
+
+  it("labels the button in Finnish for fi-en", async () => {
+    setSignedIn(true);
+    mockedGetSaved.mockResolvedValue([saved(0)]);
+    render(<Quiz direction="fi-en" />);
+    expect(await screen.findByRole("button", { name: "Omat sanat (1)" })).toBeInTheDocument();
   });
 });

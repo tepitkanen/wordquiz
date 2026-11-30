@@ -1,5 +1,5 @@
 import { LEVELS, type Level } from "./levels";
-import { REVIEW } from "./progress";
+import { MY_WORDS, REVIEW } from "./progress";
 import { DIRECTIONS, type Direction } from "./quiz";
 import type { UiLang } from "./strings";
 
@@ -8,6 +8,7 @@ import type { UiLang } from "./strings";
 type Label = Record<UiLang, string>;
 
 const REVIEW_LABEL: Label = { fi: "Kertaus", en: "Review" };
+const MY_WORDS_LABEL: Label = { fi: "Omat sanat", en: "My words" };
 const OTHER_LABEL: Label = { fi: "Muu", en: "Other" };
 
 const LEVEL_ORDER = Object.keys(LEVELS) as Level[];
@@ -18,14 +19,17 @@ const LEVEL_ORDER = Object.keys(LEVELS) as Level[];
  */
 export function roundLevelLabel(level: string): Label {
   if (level === REVIEW) return REVIEW_LABEL;
+  if (level === MY_WORDS) return MY_WORDS_LABEL;
   return LEVELS[level as Level]?.label ?? OTHER_LABEL;
 }
 
-/** Sort key: word lists in their usual order, then review, then unknown levels. */
+/** Sort key: word lists in their usual order, then review, My words, and unknown levels. */
+const UNKNOWN_RANK = LEVEL_ORDER.length + 2;
 function levelRank(level: string): number {
   if (level === REVIEW) return LEVEL_ORDER.length;
+  if (level === MY_WORDS) return LEVEL_ORDER.length + 1;
   const i = LEVEL_ORDER.indexOf(level as Level);
-  return i === -1 ? LEVEL_ORDER.length + 1 : i;
+  return i === -1 ? UNKNOWN_RANK : i;
 }
 
 export type LevelStatsRow = { direction: string; level: string; rounds: number; correct: number; total: number };
@@ -40,7 +44,7 @@ export function summarizeLevels(rows: LevelStatsRow[]): LevelStats[] {
   for (const row of rows) {
     if (!DIRECTIONS.includes(row.direction as Direction)) continue;
     const rank = levelRank(row.level);
-    const key = `${row.direction}\u0000${rank > LEVEL_ORDER.length ? "?" : row.level}`;
+    const key = `${row.direction}\u0000${rank === UNKNOWN_RANK ? "?" : row.level}`;
     const prev = merged.get(key);
     merged.set(
       key,
