@@ -1,9 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { BEFORE_SIGN_IN_EVENT } from "@/lib/resume";
 import { Bi } from "./Bi";
+
+/** Starts Google sign-in and comes back to `callbackURL` afterwards. */
+export function signInWithGoogle(callbackURL: string) {
+  // Lets an open quiz save its round so it can continue after sign-in.
+  window.dispatchEvent(new Event(BEFORE_SIGN_IN_EVENT));
+  authClient.signIn.social({ provider: "google", callbackURL });
+}
 
 const smallBtn =
   "min-h-10 rounded-lg border-2 border-slate-300 bg-white px-3 py-1 text-sm font-medium text-slate-900 transition-colors hover:border-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-accent-300 dark:focus-visible:outline-accent-300";
@@ -56,14 +64,7 @@ export function AccountMenu() {
         ref={signInRef}
         type="button"
         className={smallBtn}
-        onClick={() => {
-          // Lets an open quiz save its round so it can continue after sign-in.
-          window.dispatchEvent(new Event(BEFORE_SIGN_IN_EVENT));
-          authClient.signIn.social({
-            provider: "google",
-            callbackURL: window.location.pathname,
-          });
-        }}
+        onClick={() => signInWithGoogle(window.location.pathname)}
       >
         <Bi fi="Kirjaudu" en="Sign in" />
       </button>
@@ -88,6 +89,9 @@ export function AccountMenu() {
           id={menuId}
           className="absolute right-0 z-10 mt-2 min-w-44 rounded-lg border-2 border-slate-200 bg-white p-1 shadow-lg dark:border-slate-700 dark:bg-slate-800"
         >
+          <Link href="/stats" className={menuItem} onClick={() => setOpen(false)}>
+            <Bi fi="Tilastot" en="Stats" />
+          </Link>
           <button
             type="button"
             className={menuItem}

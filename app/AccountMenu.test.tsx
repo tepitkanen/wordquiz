@@ -66,6 +66,14 @@ describe("AccountMenu", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("links to the stats page from the menu", async () => {
+    const user = userEvent.setup();
+    mockSession({ user: { name: "Maija" } });
+    render(<AccountMenu />);
+    await user.click(screen.getByRole("button", { name: /Maija/ }));
+    expect(screen.getByRole("link", { name: "Tilastot / Stats" })).toHaveAttribute("href", "/stats");
+  });
+
   it("moves focus to Sign in after signing out", async () => {
     const user = userEvent.setup();
     mockSession({ user: { name: "Maija" } });
