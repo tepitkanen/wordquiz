@@ -74,7 +74,8 @@ describe("StatsView", () => {
     render(<StatsView {...empty} saved={[{ en: w.en, fi: w.fi, level: "easy" }]} />);
 
     const section = screen.getByRole("region", { name: /My words \(1\)/ });
-    expect(within(section).getByRole("listitem")).toHaveTextContent(`${w.fi} / ${w.en}`);
+    await user.click(within(section).getByText("Yleinen"));
+    expect(within(section).getByRole("listitem")).toHaveTextContent(`${w.fi} / ${w.en}Helppo / Easy`);
     const star = within(section).getByRole("button", { name: `Omat sanat / My words: ${w.fi}` });
     expect(star).toHaveAttribute("aria-pressed", "true");
 
@@ -85,6 +86,36 @@ describe("StatsView", () => {
     await user.click(star);
     expect(star).toHaveAttribute("aria-pressed", "true");
     expect(setSavedWord).toHaveBeenLastCalledWith({ en: w.en, fi: w.fi }, true);
+  });
+
+  it("groups My words into collapsed topic sections with counts", async () => {
+    const user = userEvent.setup();
+    const word = (level: keyof typeof LEVELS, i: number) => ({ ...LEVELS[level].words[i], level });
+    render(
+      <StatsView
+        {...empty}
+        saved={[word("food-hard", 0), word("hard", 0), word("food-easy", 0), word("easy", 0), word("food-easy", 1)]}
+      />,
+    );
+    const section = screen.getByRole("region", { name: /My words \(5\)/ });
+    const groups = section.querySelectorAll("details");
+    // Start-screen order (General first), empty topics left out.
+    expect([...groups].map((d) => d.querySelector("summary")!.textContent)).toEqual([
+      "▸Yleinen / General (2)",
+      "▸Ruoka / Food (3)",
+    ]);
+    expect([...groups].every((d) => !d.open)).toBe(true);
+
+    await user.click(within(groups[1]).getByText("Ruoka"));
+    expect(groups[1].open).toBe(true);
+    // Easy words first, alphabetically in Finnish, then harder ones.
+    const easy = [LEVELS["food-easy"].words[0].fi, LEVELS["food-easy"].words[1].fi].sort((a, b) =>
+      a.localeCompare(b, "fi"),
+    );
+    const order = within(groups[1])
+      .getAllByRole("listitem")
+      .map((li) => li.querySelector('[lang="fi"]')!.textContent);
+    expect(order).toEqual([...easy, LEVELS["food-hard"].words[0].fi]);
   });
 
   it("says how to add words when My words is empty", () => {
