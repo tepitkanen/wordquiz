@@ -142,7 +142,7 @@ describe("start screen", () => {
     const user = userEvent.setup();
     render(<Quiz direction="en-fi" />);
     const group = screen.getByRole("group", { name: "Topic" });
-    expect(within(group).getByRole("button", { name: "None" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(group).getByRole("button", { name: "General" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText("Words:").parentElement).toHaveTextContent("Words: Easy");
     await user.click(screen.getByRole("button", { name: /Start/ }));
     expect(mockedBuild.mock.calls[0][0]).toHaveLength(1000);
@@ -161,12 +161,12 @@ describe("start screen", () => {
     expect(screen.getByText("1 / 10 · Literary · Medium")).toBeInTheDocument();
   });
 
-  it("falls back to the general list when the topic is set back to None", async () => {
+  it("falls back to the general list when the topic is set back to General", async () => {
     const user = userEvent.setup();
     render(<Quiz direction="en-fi" />);
     await user.click(screen.getByRole("button", { name: "Hard" }));
     await user.click(screen.getByRole("button", { name: "Food" }));
-    await user.click(screen.getByRole("button", { name: "None" }));
+    await user.click(screen.getByRole("button", { name: "General" }));
     await user.click(screen.getByRole("button", { name: /Start/ }));
     expect(mockedBuild.mock.calls[0][0]).toHaveLength(1000);
     expect(screen.getByText("1 / 10 · Hard")).toBeInTheDocument();
@@ -184,7 +184,7 @@ describe("start screen", () => {
     render(<Quiz direction="fi-en" />);
     const group = screen.getByRole("group", { name: "Aihe" });
     const labels = within(group).getAllByRole("button").map((b) => b.textContent);
-    expect(labels).toEqual(["Ei aihetta", "Tarinat", "Erikoissanasto", "Matkailu", "Ruoka", "Urheilu"]);
+    expect(labels).toEqual(["Yleinen", "Tarinat", "Erikoissanasto", "Matkailu", "Ruoka", "Urheilu"]);
   });
 });
 
