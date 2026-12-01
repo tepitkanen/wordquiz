@@ -48,6 +48,11 @@ export default function StatsPage({ searchParams }: PageProps<"/stats">) {
             We store your Google name, email and profile picture link, plus your rounds, missed words and starred words, so
             your stats and review list follow you across devices. You can delete it all at any time.
           </p>
+          <p className="mt-2">
+            <Link href="/privacy" className={textLink}>
+              <Bi fi="Tietosuoja" en="Privacy" />
+            </Link>
+          </p>
         </footer>
       </div>
     </main>
