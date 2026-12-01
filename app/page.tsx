@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { DIRECTIONS, DIRECTION_LABELS } from "@/lib/quiz";
 import { Logo } from "./Logo";
 import { choiceLink } from "./styles";
+import { TeaserPlaceholder, WordOfTheDayTeaser } from "./WordOfTheDayTeaser";
 
 export default function Home() {
   return (
@@ -20,6 +22,9 @@ export default function Home() {
             </Link>
           ))}
         </nav>
+        <Suspense fallback={<TeaserPlaceholder />}>
+          <WordOfTheDayTeaser />
+        </Suspense>
       </div>
     </main>
   );

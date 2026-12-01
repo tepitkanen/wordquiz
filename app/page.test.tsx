@@ -1,6 +1,12 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import Home from "./page";
+
+// The teaser is an async server component that fetches; tested on its own.
+vi.mock("./WordOfTheDayTeaser", () => ({
+  WordOfTheDayTeaser: () => null,
+  TeaserPlaceholder: () => null,
+}));
 
 it("offers both directions, Suomi → English first", () => {
   render(<Home />);
