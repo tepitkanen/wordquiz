@@ -46,6 +46,12 @@ describe.each(Object.entries(lists))("%s word list", (name, data) => {
     }
   });
 
+  it("has no pair whose English and Finnish are the same word", () => {
+    // Otherwise the answer is the prompt itself (e.g. macaron → macaron).
+    const same = data.filter((w) => w.en.replace(/^to /, "").toLowerCase() === w.fi.toLowerCase());
+    expect(same.map((w) => w.en)).toEqual([]);
+  });
+
   it.each(["en", "fi"] as const)("has no duplicate %s values", (k) => {
     const seen = new Set<string>();
     const dups: string[] = [];
