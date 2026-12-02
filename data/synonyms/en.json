@@ -1,0 +1,3391 @@
+{
+  "easy": [
+    {
+      "pos": "adj",
+      "words": [
+        "big",
+        "large"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "small",
+        "little"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "happy",
+        "glad"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "sad",
+        "unhappy"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "fast",
+        "quick",
+        "rapid"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "smart",
+        "clever",
+        "intelligent"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "stupid",
+        "dumb"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "silly",
+        "foolish"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "pretty",
+        "beautiful",
+        "lovely"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "angry",
+        "mad",
+        "cross"
+      ],
+      "hint": "very annoyed"
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "rich",
+        "wealthy"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "easy",
+        "simple"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "hard",
+        "difficult"
+      ],
+      "hint": "not easy"
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "wrong",
+        "incorrect"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "right",
+        "correct"
+      ],
+      "hint": "not wrong"
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "quiet",
+        "silent"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "loud",
+        "noisy"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "tired",
+        "sleepy"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "scared",
+        "afraid",
+        "frightened"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "brave",
+        "fearless"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "strange",
+        "odd",
+        "weird"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "funny",
+        "amusing"
+      ],
+      "hint": "makes you laugh"
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "nice",
+        "pleasant"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "sick",
+        "ill",
+        "unwell"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "whole",
+        "entire"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "cold",
+        "chilly"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "dirty",
+        "unclean"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "close",
+        "near"
+      ],
+      "hint": "not far"
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "far",
+        "distant"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "cheap",
+        "inexpensive"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "expensive",
+        "costly",
+        "pricey"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "safe",
+        "secure"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "dangerous",
+        "risky",
+        "unsafe"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "sure",
+        "certain"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "real",
+        "genuine"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "shy",
+        "timid"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "calm",
+        "peaceful"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "huge",
+        "giant"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "great",
+        "excellent",
+        "wonderful"
+      ],
+      "hint": "very good"
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "awful",
+        "terrible",
+        "horrible"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "thin",
+        "slim"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "strong",
+        "powerful"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "famous",
+        "well-known"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "tasty",
+        "delicious"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ready",
+        "prepared"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "finished",
+        "done",
+        "complete"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "crazy",
+        "insane"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "honest",
+        "truthful"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "rude",
+        "impolite"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "lucky",
+        "fortunate"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "wide",
+        "broad"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "neat",
+        "tidy"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "lazy",
+        "idle"
+      ],
+      "hint": "not wanting to work"
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to begin",
+        "to start"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to end",
+        "to finish"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to help",
+        "to assist"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to buy",
+        "to purchase"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to get",
+        "to receive"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to talk",
+        "to speak"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to shout",
+        "to yell",
+        "to scream"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to try",
+        "to attempt"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to want",
+        "to wish"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to like",
+        "to enjoy"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to need",
+        "to require"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to choose",
+        "to pick",
+        "to select"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to fix",
+        "to repair",
+        "to mend"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to throw",
+        "to toss"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to jump",
+        "to leap"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to hurry",
+        "to rush"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to close",
+        "to shut"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to cry",
+        "to weep",
+        "to sob"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to find",
+        "to discover"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to hold",
+        "to grip",
+        "to grasp"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to pull",
+        "to drag"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to push",
+        "to shove"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to grab",
+        "to snatch"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to answer",
+        "to reply",
+        "to respond"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to show",
+        "to display"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to allow",
+        "to let",
+        "to permit"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to stay",
+        "to remain"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to leave",
+        "to depart"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to happen",
+        "to occur"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to gather",
+        "to collect"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to own",
+        "to possess"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to mix",
+        "to blend"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to fall",
+        "to drop"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to raise",
+        "to lift"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to look for",
+        "to search",
+        "to seek"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to change",
+        "to alter"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to copy",
+        "to imitate"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to stare",
+        "to gaze"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to destroy",
+        "to ruin",
+        "to wreck"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to save",
+        "to rescue"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to protect",
+        "to guard",
+        "to defend"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to join",
+        "to connect"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to divide",
+        "to split",
+        "to separate"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to rest",
+        "to relax"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to stop",
+        "to halt"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "car",
+        "automobile"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kid",
+        "child"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "shop",
+        "store"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "trip",
+        "journey"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "gift",
+        "present"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "path",
+        "track",
+        "trail"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "friend",
+        "pal",
+        "buddy"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "holiday",
+        "vacation"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "autumn",
+        "fall"
+      ],
+      "hint": "the season"
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "movie",
+        "film"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "flat",
+        "apartment"
+      ],
+      "hint": "a place to live"
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "rubbish",
+        "trash",
+        "garbage"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "candy",
+        "sweets"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "cookie",
+        "biscuit"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "trousers",
+        "pants"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "sofa",
+        "couch"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "father",
+        "dad"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "mother",
+        "mom",
+        "mum"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "middle",
+        "center"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "mistake",
+        "error"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "problem",
+        "issue"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "story",
+        "tale"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "stone",
+        "rock"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "soil",
+        "dirt"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "money",
+        "cash"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "picture",
+        "image"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "chance",
+        "opportunity"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "shape",
+        "form"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "answer",
+        "reply",
+        "response"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "pair",
+        "couple"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "conversation",
+        "chat"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "forest",
+        "woods"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "sea",
+        "ocean"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "bucket",
+        "pail"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "taxi",
+        "cab"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "type",
+        "kind",
+        "sort"
+      ],
+      "hint": "category"
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "quickly",
+        "rapidly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "often",
+        "frequently"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "maybe",
+        "perhaps",
+        "possibly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "almost",
+        "nearly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "really",
+        "truly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "suddenly",
+        "all of a sudden"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "also",
+        "too",
+        "as well"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "soon",
+        "shortly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "sometimes",
+        "occasionally"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "quite",
+        "rather",
+        "fairly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "mostly",
+        "mainly",
+        "largely"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "exactly",
+        "precisely"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "anyway",
+        "anyhow"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "rarely",
+        "seldom"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "finally",
+        "at last"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "usually",
+        "normally",
+        "generally"
+      ]
+    }
+  ],
+  "medium": [
+    {
+      "pos": "adj",
+      "words": [
+        "ancient",
+        "age-old"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "modern",
+        "contemporary",
+        "up-to-date"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "empty",
+        "vacant",
+        "unoccupied"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "complicated",
+        "complex"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "obvious",
+        "evident",
+        "apparent"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "enormous",
+        "immense",
+        "vast"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "tiny",
+        "minute"
+      ],
+      "hint": "very small"
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "weak",
+        "feeble",
+        "frail"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "furious",
+        "enraged"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "gloomy",
+        "dismal"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "cheerful",
+        "jolly",
+        "merry"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ugly",
+        "hideous",
+        "unattractive"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "polite",
+        "courteous",
+        "well-mannered"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "generous",
+        "unselfish"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "selfish",
+        "self-centered"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "clumsy",
+        "awkward"
+      ],
+      "hint": "not graceful"
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "careful",
+        "cautious"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "careless",
+        "sloppy"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "weary",
+        "exhausted",
+        "worn-out"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "eager",
+        "keen",
+        "enthusiastic"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "anxious",
+        "nervous",
+        "uneasy"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "confident",
+        "self-assured"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "accurate",
+        "precise",
+        "exact"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "essential",
+        "vital",
+        "crucial"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ordinary",
+        "common",
+        "everyday"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "rare",
+        "uncommon",
+        "unusual"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "sudden",
+        "abrupt"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "gentle",
+        "mild"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "harsh",
+        "severe"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "strict",
+        "stern"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "loyal",
+        "faithful"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "fair",
+        "impartial"
+      ],
+      "hint": "treating everyone equally"
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "filthy",
+        "grimy"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "damp",
+        "moist"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "scary",
+        "frightening"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "amazing",
+        "incredible",
+        "astonishing"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "boring",
+        "dull",
+        "tedious"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "extra",
+        "additional"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "previous",
+        "former",
+        "earlier"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "final",
+        "last"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "initial",
+        "first"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "messy",
+        "untidy",
+        "disorderly"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "private",
+        "personal"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "stubborn",
+        "obstinate",
+        "headstrong"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "lonely",
+        "lonesome"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "naughty",
+        "mischievous"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "brief",
+        "short"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "fragile",
+        "delicate",
+        "breakable"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "dizzy",
+        "giddy"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "nasty",
+        "unpleasant",
+        "horrid"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "sturdy",
+        "solid"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to understand",
+        "to comprehend"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to check",
+        "to examine",
+        "to inspect"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to hide",
+        "to conceal"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to build",
+        "to construct"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to obtain",
+        "to acquire"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to shake",
+        "to tremble",
+        "to shiver"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to ask",
+        "to inquire"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to stroll",
+        "to amble"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to wander",
+        "to roam"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to tug",
+        "to yank"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to complain",
+        "to grumble",
+        "to moan"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to beg",
+        "to plead",
+        "to implore"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to admire",
+        "to look up to"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to hate",
+        "to detest",
+        "to loathe"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to love",
+        "to adore"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to forbid",
+        "to prohibit",
+        "to ban"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to refuse",
+        "to decline",
+        "to turn down"
+      ],
+      "hint": "to say no"
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to praise",
+        "to compliment"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to increase",
+        "to boost"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to decrease",
+        "to reduce",
+        "to lessen"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to disappear",
+        "to vanish"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to appear",
+        "to show up"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to imagine",
+        "to picture",
+        "to envision"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to suggest",
+        "to propose"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to admit",
+        "to confess"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to cancel",
+        "to call off"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to postpone",
+        "to delay",
+        "to put off"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to continue",
+        "to carry on",
+        "to go on"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to quit",
+        "to give up"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to persuade",
+        "to convince"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to trick",
+        "to fool",
+        "to deceive"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to warn",
+        "to alert"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to bother",
+        "to annoy",
+        "to irritate"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to scare",
+        "to frighten",
+        "to terrify"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to damage",
+        "to harm"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to injure",
+        "to hurt",
+        "to wound"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to rent",
+        "to lease"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to hire",
+        "to employ"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to fire",
+        "to dismiss",
+        "to sack"
+      ],
+      "hint": "from a job"
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to scrub",
+        "to scour"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to sweat",
+        "to perspire"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to vomit",
+        "to throw up"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to whisper",
+        "to murmur"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to mumble",
+        "to mutter"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to prefer",
+        "to favor"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to shine",
+        "to gleam"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to remember",
+        "to recall",
+        "to recollect"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "doctor",
+        "physician"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "job",
+        "occupation",
+        "profession"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "fault",
+        "flaw",
+        "defect"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "danger",
+        "risk",
+        "hazard"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "fear",
+        "fright"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "rage",
+        "fury"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "speed",
+        "velocity",
+        "pace"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "wealth",
+        "riches"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "luck",
+        "fortune"
+      ],
+      "hint": "chance"
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "goal",
+        "aim",
+        "target",
+        "objective"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "reason",
+        "motive"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "result",
+        "outcome",
+        "consequence"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "advantage",
+        "benefit"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "disadvantage",
+        "drawback",
+        "downside"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "rule",
+        "regulation"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "permission",
+        "consent"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "quarrel",
+        "dispute"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "battle",
+        "combat"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "crowd",
+        "throng"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "custom",
+        "tradition"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "smell",
+        "odor",
+        "scent"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "taste",
+        "flavor"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "edge",
+        "border"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "gap",
+        "opening"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "stain",
+        "blot"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "pile",
+        "heap",
+        "stack"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "fragment",
+        "piece"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "celebration",
+        "festivity"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "dinner",
+        "supper"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "lie",
+        "falsehood",
+        "untruth"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "promise",
+        "pledge",
+        "vow"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "puzzle",
+        "riddle"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "nap",
+        "snooze"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "lawyer",
+        "attorney"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "worker",
+        "employee"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "district",
+        "neighborhood"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "probably",
+        "presumably"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "gradually",
+        "little by little",
+        "bit by bit"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "immediately",
+        "instantly",
+        "at once",
+        "right away"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "completely",
+        "totally",
+        "entirely",
+        "fully"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "hardly",
+        "barely",
+        "scarcely"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "honestly",
+        "frankly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "especially",
+        "particularly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "certainly",
+        "definitely",
+        "surely"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "eventually",
+        "in the end"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "apparently",
+        "seemingly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "later",
+        "afterwards"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "beforehand",
+        "in advance"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "constantly",
+        "continuously",
+        "nonstop"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "recently",
+        "lately"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "nowadays",
+        "these days"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "deliberately",
+        "on purpose",
+        "intentionally"
+      ]
+    }
+  ],
+  "hard": [
+    {
+      "pos": "adj",
+      "words": [
+        "diligent",
+        "industrious",
+        "hardworking"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "indolent",
+        "slothful"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "meticulous",
+        "thorough",
+        "painstaking"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "arrogant",
+        "haughty",
+        "conceited"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "humble",
+        "modest",
+        "unassuming"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "frugal",
+        "thrifty",
+        "economical"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "stingy",
+        "miserly",
+        "tight-fisted"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "lavish",
+        "extravagant"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vague",
+        "hazy",
+        "unclear"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ambiguous",
+        "equivocal"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "concise",
+        "succinct"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "verbose",
+        "wordy",
+        "long-winded"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "candid",
+        "frank",
+        "forthright"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "cunning",
+        "crafty",
+        "sly",
+        "wily"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "naive",
+        "gullible",
+        "credulous"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "eloquent",
+        "articulate"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "reluctant",
+        "unwilling",
+        "hesitant"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "inevitable",
+        "unavoidable"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ubiquitous",
+        "pervasive",
+        "omnipresent"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "abundant",
+        "plentiful",
+        "ample"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "scarce",
+        "scant"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "monotonous",
+        "repetitive"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vivid",
+        "vibrant"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "brittle",
+        "crumbly"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "hostile",
+        "antagonistic",
+        "unfriendly"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "benevolent",
+        "charitable"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "malicious",
+        "spiteful"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "tranquil",
+        "serene",
+        "placid"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "volatile",
+        "unstable"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "obsolete",
+        "outdated",
+        "antiquated"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "novel",
+        "original",
+        "innovative"
+      ],
+      "hint": "new and unusual"
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "authentic",
+        "bona fide"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "fictitious",
+        "imaginary",
+        "made-up"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "tenacious",
+        "persistent",
+        "determined"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "fickle",
+        "changeable",
+        "capricious"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "lethargic",
+        "sluggish",
+        "listless"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "exuberant",
+        "high-spirited"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "melancholy",
+        "sorrowful",
+        "mournful"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ominous",
+        "menacing",
+        "threatening"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "feasible",
+        "viable",
+        "workable"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "prudent",
+        "judicious",
+        "sensible"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "absurd",
+        "ridiculous",
+        "ludicrous",
+        "preposterous"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "trivial",
+        "insignificant",
+        "petty"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "colossal",
+        "gigantic",
+        "mammoth"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "minuscule",
+        "diminutive"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "renowned",
+        "celebrated",
+        "eminent"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "affluent",
+        "prosperous",
+        "well-off"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "destitute",
+        "impoverished",
+        "penniless"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "lenient",
+        "tolerant",
+        "permissive"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "rigid",
+        "inflexible",
+        "unbending"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "transparent",
+        "see-through"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "compulsory",
+        "mandatory",
+        "obligatory"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "voluntary",
+        "optional"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "audacious",
+        "daring",
+        "bold"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "gregarious",
+        "sociable",
+        "outgoing"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "taciturn",
+        "reticent",
+        "reserved"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to abandon",
+        "to desert",
+        "to forsake"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to alleviate",
+        "to ease",
+        "to relieve"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to aggravate",
+        "to worsen",
+        "to exacerbate"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to enhance",
+        "to improve",
+        "to upgrade"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to deteriorate",
+        "to degenerate"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to scrutinize",
+        "to vet"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to dawdle",
+        "to dally"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to linger",
+        "to loiter"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to fabricate",
+        "to invent",
+        "to concoct"
+      ],
+      "hint": "to make up"
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to ponder",
+        "to contemplate",
+        "to mull over"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to endure",
+        "to tolerate",
+        "to put up with"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to mimic",
+        "to impersonate"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to exaggerate",
+        "to overstate"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to diminish",
+        "to dwindle",
+        "to wane"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to accumulate",
+        "to amass",
+        "to pile up"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to scatter",
+        "to disperse",
+        "to strew"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to obscure",
+        "to mask"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to reprimand",
+        "to scold",
+        "to rebuke",
+        "to chide"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to commend",
+        "to laud",
+        "to extol"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to swindle",
+        "to con",
+        "to defraud"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to hinder",
+        "to impede",
+        "to hamper",
+        "to obstruct"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to provoke",
+        "to incite",
+        "to instigate"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to pacify",
+        "to appease",
+        "to placate"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to coax",
+        "to cajole",
+        "to wheedle"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to bewilder",
+        "to baffle",
+        "to perplex",
+        "to puzzle"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to discard",
+        "to throw away",
+        "to dispose of"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to retrieve",
+        "to recover"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to relinquish",
+        "to renounce"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to comply",
+        "to obey"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to elaborate",
+        "to expand on"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to clarify",
+        "to elucidate"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to eradicate",
+        "to eliminate",
+        "to wipe out",
+        "to exterminate"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to stumble",
+        "to trip"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to trudge",
+        "to plod",
+        "to slog"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to devour",
+        "to gobble",
+        "to wolf down"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to plummet",
+        "to plunge",
+        "to nosedive"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to soar",
+        "to rocket"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to reiterate",
+        "to repeat",
+        "to restate"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to persevere",
+        "to persist",
+        "to keep at it"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to deplete",
+        "to exhaust",
+        "to use up"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to rectify",
+        "to correct",
+        "to put right"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to meddle",
+        "to interfere",
+        "to tamper"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to yearn",
+        "to long",
+        "to pine"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to squander",
+        "to waste",
+        "to fritter away"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "to deter",
+        "to discourage",
+        "to dissuade"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "dilemma",
+        "predicament",
+        "quandary"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "anomaly",
+        "irregularity",
+        "aberration"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "catastrophe",
+        "disaster",
+        "calamity"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "remorse",
+        "regret",
+        "contrition"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "animosity",
+        "hostility",
+        "enmity"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "affection",
+        "fondness",
+        "tenderness"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "compassion",
+        "sympathy"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "ordeal",
+        "torment"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "consensus",
+        "agreement",
+        "accord"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "discrepancy",
+        "inconsistency",
+        "disparity"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "facade",
+        "pretense",
+        "veneer"
+      ],
+      "hint": "false appearance"
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "nuance",
+        "subtlety"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "hindrance",
+        "obstacle",
+        "impediment",
+        "barrier"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "remedy",
+        "cure"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "outset",
+        "onset",
+        "beginning"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "culmination",
+        "climax",
+        "pinnacle"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "fatigue",
+        "exhaustion",
+        "weariness"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "ailment",
+        "malady",
+        "affliction"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "benefactor",
+        "patron",
+        "sponsor"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "adversary",
+        "foe",
+        "opponent"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "scoundrel",
+        "villain",
+        "rogue",
+        "rascal"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "novice",
+        "beginner",
+        "newcomer",
+        "rookie"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "veteran",
+        "old hand"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "gratitude",
+        "thankfulness",
+        "appreciation"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "apprehension",
+        "trepidation"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "haven",
+        "refuge",
+        "sanctuary",
+        "shelter"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "excerpt",
+        "extract",
+        "passage"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "gist",
+        "essence"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "vicinity",
+        "surroundings"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "abundance",
+        "profusion"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "scarcity",
+        "shortage",
+        "dearth"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "candor",
+        "frankness",
+        "openness"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "tenacity",
+        "perseverance",
+        "persistence"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "hoax",
+        "fraud",
+        "sham"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "zeal",
+        "fervor",
+        "ardor"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "banter",
+        "repartee"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "inadvertently",
+        "accidentally",
+        "unintentionally",
+        "by mistake"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "reluctantly",
+        "unwillingly",
+        "grudgingly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "consequently",
+        "therefore",
+        "hence",
+        "thus"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "nevertheless",
+        "nonetheless",
+        "even so"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "furthermore",
+        "moreover",
+        "in addition",
+        "besides"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "simultaneously",
+        "concurrently",
+        "at the same time"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "predominantly",
+        "chiefly",
+        "primarily"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "vigorously",
+        "energetically"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "incessantly",
+        "ceaselessly",
+        "endlessly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "merely",
+        "just"
+      ],
+      "hint": "only"
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "hastily",
+        "hurriedly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "furtively",
+        "stealthily",
+        "secretly",
+        "covertly"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "ostensibly",
+        "supposedly",
+        "allegedly"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3357 @@
+{
+  "easy": [
+    {
+      "pos": "adj",
+      "words": [
+        "iso",
+        "suuri"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "pieni",
+        "pikkuinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "nopea",
+        "pikainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "iloinen",
+        "hilpeä"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "surullinen",
+        "murheellinen",
+        "alakuloinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vihainen",
+        "suuttunut",
+        "kiukkuinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "väsynyt",
+        "uupunut"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kaunis",
+        "sievä",
+        "nätti"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "rikas",
+        "varakas",
+        "vauras"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "köyhä",
+        "varaton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "helppo",
+        "yksinkertainen",
+        "vaivaton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vaikea",
+        "hankala"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "väärä",
+        "virheellinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "hiljainen",
+        "äänetön"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "äänekäs",
+        "meluisa",
+        "kovaääninen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "pelokas",
+        "arka"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "rohkea",
+        "urhea"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "outo",
+        "kummallinen",
+        "omituinen",
+        "erikoinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "hauska",
+        "huvittava",
+        "lystikäs"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kiltti",
+        "ystävällinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "sairas",
+        "kipeä",
+        "huonovointinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kylmä",
+        "kolea"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "likainen",
+        "saastainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kaukainen",
+        "etäinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "halpa",
+        "edullinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kallis",
+        "hintava",
+        "tyyris"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "turvallinen",
+        "vaaraton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vaarallinen",
+        "riskialtis"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "varma",
+        "vakuuttunut"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "aito",
+        "väärentämätön"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ujo",
+        "kaino"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "rauhallinen",
+        "tyyni"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "valtava",
+        "jättimäinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "upea",
+        "mahtava",
+        "loistava",
+        "hieno"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kamala",
+        "kauhea",
+        "hirveä",
+        "karmea"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "laiha",
+        "hoikka"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vahva",
+        "voimakas"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "heikko",
+        "voimaton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kuuluisa",
+        "tunnettu",
+        "kuulu"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "herkullinen",
+        "maukas",
+        "hyvänmakuinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "hullu",
+        "mieletön",
+        "järjetön"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "rehellinen",
+        "vilpitön"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "töykeä",
+        "epäkohtelias",
+        "tyly"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "leveä",
+        "laaja"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "tyhmä",
+        "typerä",
+        "hölmö"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "fiksu",
+        "älykäs",
+        "nokkela"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "laiska",
+        "saamaton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vanha",
+        "iäkäs"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kova",
+        "luja"
+      ],
+      "hint": "ei pehmeä"
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "lihava",
+        "pullea",
+        "paksu"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "suosittu",
+        "pidetty"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ihana",
+        "ihastuttava"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "tärkeä",
+        "merkittävä",
+        "olennainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "tavallinen",
+        "arkinen",
+        "tavanomainen"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "alkaa",
+        "aloittaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "lopettaa",
+        "päättää"
+      ],
+      "hint": "tehdä loppu"
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "auttaa",
+        "avustaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "ostaa",
+        "hankkia"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "saada",
+        "vastaanottaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "jutella",
+        "keskustella",
+        "rupatella"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "huutaa",
+        "kiljua",
+        "karjua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "yrittää",
+        "koettaa",
+        "pyrkiä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "haluta",
+        "tahtoa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "tykätä",
+        "pitää"
+      ],
+      "hint": "jostakin"
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "valita",
+        "valikoida"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "korjata",
+        "kunnostaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "heittää",
+        "viskata",
+        "paiskata"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "hypätä",
+        "loikata",
+        "pomppia"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kiirehtiä",
+        "rientää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "sulkea",
+        "laittaa kiinni"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "itkeä",
+        "nyyhkyttää",
+        "parkua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "vetää",
+        "kiskoa",
+        "raahata"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "työntää",
+        "tuupata",
+        "sysätä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "tarttua",
+        "napata",
+        "siepata"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "sallia",
+        "antaa lupa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "pysyä",
+        "pysytellä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "lähteä",
+        "poistua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "tapahtua",
+        "sattua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kerätä",
+        "koota"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "sekoittaa",
+        "hämmentää"
+      ],
+      "hint": "esim. ruokaa"
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "pudota",
+        "tippua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "nostaa",
+        "kohottaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "etsiä",
+        "hakea"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "muuttaa",
+        "muokata"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "matkia",
+        "jäljitellä",
+        "apinoida"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "tuijottaa",
+        "töllistellä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "tuhota",
+        "hävittää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "suojella",
+        "suojata",
+        "varjella"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "yhdistää",
+        "liittää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "levätä",
+        "lepäillä",
+        "huilata"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "pysähtyä",
+        "seisahtua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "ajatella",
+        "miettiä",
+        "pohtia"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "ymmärtää",
+        "käsittää",
+        "tajuta"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "syödä",
+        "ruokailla"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kävellä",
+        "astella",
+        "käyskennellä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "nukkua",
+        "uinua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "siivota",
+        "puhdistaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "katsella",
+        "katsoa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kysyä",
+        "tiedustella"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "rikkoa",
+        "särkeä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "piilottaa",
+        "kätkeä"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "lapsi",
+        "kakara",
+        "muksu"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kauppa",
+        "myymälä",
+        "liike"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "matka",
+        "reissu",
+        "retki"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "ystävä",
+        "kaveri",
+        "toveri"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "elokuva",
+        "filmi",
+        "leffa"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "asunto",
+        "huoneisto"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "roska",
+        "jäte"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "karkki",
+        "makeinen",
+        "namu"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "keksi",
+        "pikkuleipä"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "isä",
+        "iskä",
+        "faija"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "äiti",
+        "mamma",
+        "äiskä"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "keskikohta",
+        "keskipiste"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "virhe",
+        "erehdys",
+        "moka"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "ongelma",
+        "pulma",
+        "vaikeus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "tarina",
+        "kertomus",
+        "juttu"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "raha",
+        "massi"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "mahdollisuus",
+        "tilaisuus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "muoto",
+        "hahmo"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "pari",
+        "kaksikko"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "keskustelu",
+        "juttelu",
+        "rupattelu"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "ämpäri",
+        "sanko"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "tyyppi",
+        "laji"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "hetki",
+        "tuokio",
+        "hetkonen"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "ilo",
+        "riemu"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "suru",
+        "murhe"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "sairaus",
+        "tauti"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "koira",
+        "hauva"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kissa",
+        "kisu",
+        "mirri"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kännykkä",
+        "matkapuhelin"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "hälinä",
+        "meteli",
+        "metakka"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kiire",
+        "hoppu"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "paikka",
+        "sijainti"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "nopeasti",
+        "pikaisesti"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "usein",
+        "monesti",
+        "useasti"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "ehkä",
+        "kenties",
+        "mahdollisesti"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "melkein",
+        "lähes",
+        "miltei"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "erittäin",
+        "todella"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "yhtäkkiä",
+        "äkkiä",
+        "yllättäen"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "myös",
+        "niin ikään"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "pian",
+        "kohta",
+        "piakkoin"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "joskus",
+        "toisinaan",
+        "silloin tällöin"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "melko",
+        "aika",
+        "varsin"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "enimmäkseen",
+        "pääosin",
+        "lähinnä"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "tarkalleen",
+        "täsmälleen"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "vihdoin",
+        "lopulta",
+        "viimein"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "yleensä",
+        "tavallisesti",
+        "normaalisti"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "heti",
+        "välittömästi",
+        "saman tien"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "hitaasti",
+        "verkalleen"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "paljon",
+        "runsaasti"
+      ]
+    }
+  ],
+  "medium": [
+    {
+      "pos": "adj",
+      "words": [
+        "muinainen",
+        "ikivanha"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "nykyaikainen",
+        "moderni",
+        "uudenaikainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "autio",
+        "asumaton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "monimutkainen",
+        "mutkikas"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ilmeinen",
+        "ilmiselvä"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "suunnaton",
+        "mittaamaton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "pikkuruinen",
+        "pienenpieni"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "hento",
+        "heiveröinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "raivostunut",
+        "kiukustunut"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "synkkä",
+        "ankea",
+        "kolkko"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "pirteä",
+        "reipas",
+        "virkeä"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kohtelias",
+        "hyvätapainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "antelias",
+        "avokätinen",
+        "auli"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "itsekäs",
+        "itsekeskeinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kömpelö",
+        "tökerö"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "huolellinen",
+        "tarkka"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "huolimaton",
+        "leväperäinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "innokas",
+        "innostunut"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "hermostunut",
+        "levoton",
+        "jännittynyt"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "itsevarma",
+        "itseensä luottava"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "täsmällinen",
+        "eksakti"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "välttämätön",
+        "elintärkeä"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "harvinainen",
+        "epätavallinen",
+        "poikkeuksellinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "äkillinen",
+        "odottamaton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "lempeä",
+        "hellä"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ankara",
+        "tiukka"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "uskollinen",
+        "lojaali"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "reilu",
+        "oikeudenmukainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ränsistynyt",
+        "rapistunut"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kostea",
+        "nihkeä"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "pelottava",
+        "kammottava",
+        "karmiva"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "hämmästyttävä",
+        "uskomaton",
+        "ihmeellinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "tylsä",
+        "ikävä",
+        "pitkäveteinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ylimääräinen",
+        "ekstra"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "edellinen",
+        "aiempi",
+        "entinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "sotkuinen",
+        "epäsiisti"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "yksityinen",
+        "henkilökohtainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "itsepäinen",
+        "jääräpäinen",
+        "uppiniskainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "tuhma",
+        "kuriton",
+        "vallaton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "hauras",
+        "särkyvä"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "inhottava",
+        "vastenmielinen",
+        "iljettävä"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "tukeva",
+        "jykevä",
+        "vankka"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "lyhytaikainen",
+        "ohimenevä"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kateellinen",
+        "kade"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "röyhkeä",
+        "julkea",
+        "nenäkäs"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ahne",
+        "ahnas"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vieras",
+        "tuntematon"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kiireinen",
+        "touhukas"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "surkea",
+        "kurja",
+        "viheliäinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "sitkeä",
+        "sinnikäs"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "tarkastaa",
+        "tarkistaa",
+        "tutkia"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "salata",
+        "peitellä",
+        "pimittää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "rakentaa",
+        "pystyttää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "saavuttaa",
+        "yltää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "vapista",
+        "täristä",
+        "väristä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "vaeltaa",
+        "harhailla",
+        "kuljeskella"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "nykäistä",
+        "tempaista"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "valittaa",
+        "marista",
+        "napista"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "anoa",
+        "anella",
+        "rukoilla"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "ihailla",
+        "ihastella"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "vihata",
+        "inhota",
+        "kammoksua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "rakastaa",
+        "jumaloida"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kieltää",
+        "evätä"
+      ],
+      "hint": "ei anna lupaa"
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kieltäytyä",
+        "torjua",
+        "hylätä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kehua",
+        "kehaista",
+        "ylistää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "lisätä",
+        "kartuttaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "vähentää",
+        "pienentää",
+        "supistaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kadota",
+        "hävitä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "ilmestyä",
+        "ilmaantua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "ehdottaa",
+        "esittää"
+      ],
+      "hint": "tehdä ehdotus"
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "myöntää",
+        "tunnustaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "perua",
+        "peruuttaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "lykätä",
+        "siirtää myöhemmäksi"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "luovuttaa",
+        "antaa periksi"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "suostutella",
+        "taivutella",
+        "saada vakuuttuneeksi"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "huijata",
+        "petkuttaa",
+        "narrata",
+        "jallittaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kiusata",
+        "härnätä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "ärsyttää",
+        "suututtaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "säikäyttää",
+        "pelästyttää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "vahingoittaa",
+        "vaurioittaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "satuttaa",
+        "loukata"
+      ],
+      "hint": "fyysisesti"
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "palkata",
+        "työllistää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "irtisanoa",
+        "erottaa"
+      ],
+      "hint": "työstä"
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "hangata",
+        "jynssätä",
+        "kuurata"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "oksentaa",
+        "yrjötä",
+        "antaa ylen"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kuiskata",
+        "supista"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "mutista",
+        "mumista",
+        "jupista"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "loistaa",
+        "hohtaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "suosia",
+        "pitää parempana"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "muistaa",
+        "muistella"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "odottaa",
+        "vartoa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "pelätä",
+        "kammota"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "voittaa",
+        "päihittää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "rauhoittaa",
+        "tyynnyttää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "nauraa",
+        "naureskella"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "lääkäri",
+        "tohtori"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "ammatti",
+        "elinkeino"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "vika",
+        "puute"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "vaara",
+        "uhka",
+        "riski"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "pelko",
+        "kammo"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "raivo",
+        "vimma"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "nopeus",
+        "vauhti"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "varallisuus",
+        "omaisuus",
+        "vauraus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "onni",
+        "tuuri",
+        "lykky"
+      ],
+      "hint": "sattuma"
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "tavoite",
+        "päämäärä",
+        "tähtäin"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "syy",
+        "peruste",
+        "motiivi"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "tulos",
+        "seuraus",
+        "lopputulos"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "etu",
+        "hyöty"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "haitta",
+        "huono puoli",
+        "miinus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "sääntö",
+        "määräys"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "lupa",
+        "suostumus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "riita",
+        "kiista",
+        "erimielisyys"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "taistelu",
+        "kamppailu"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "väkijoukko",
+        "ihmismassa"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "tottumus",
+        "tapa"
+      ],
+      "hint": "toistuva toiminta"
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "perinne",
+        "traditio"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "tuoksu",
+        "aromi"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "reuna",
+        "laita",
+        "syrjä"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "aukko",
+        "rako",
+        "kolo"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "tahra",
+        "läikkä"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kasa",
+        "läjä",
+        "pino"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "pala",
+        "palanen",
+        "kappale"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "juhla",
+        "kemut",
+        "pidot"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "valhe",
+        "vale"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "lupaus",
+        "sitoumus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "arvoitus",
+        "mysteeri"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "päiväunet",
+        "nokoset"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "asianajaja",
+        "lakimies",
+        "juristi"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "työntekijä",
+        "palkansaaja"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "puoliso",
+        "aviopuoliso",
+        "kumppani"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "taito",
+        "kyky",
+        "osaaminen"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kokous",
+        "palaveri"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "maine",
+        "kuuluisuus"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "luultavasti",
+        "todennäköisesti"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "vähitellen",
+        "pikkuhiljaa",
+        "asteittain"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "oitis",
+        "viipymättä"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "täysin",
+        "kokonaan",
+        "täydellisesti"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "hädin tuskin",
+        "juuri ja juuri"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "rehellisesti",
+        "suoraan sanoen"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "erityisesti",
+        "etenkin",
+        "varsinkin"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "varmasti",
+        "taatusti",
+        "ehdottomasti"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "aikanaan",
+        "ennen pitkää"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "ilmeisesti",
+        "nähtävästi"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "myöhemmin",
+        "jälkeenpäin"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "etukäteen",
+        "ennakkoon"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "jatkuvasti",
+        "lakkaamatta",
+        "taukoamatta"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "äskettäin",
+        "hiljattain",
+        "vastikään"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "nykyään",
+        "nykyisin",
+        "tänä päivänä"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "tahallaan",
+        "tarkoituksella",
+        "tieten tahtoen"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "jopa",
+        "vieläpä"
+      ]
+    }
+  ],
+  "hard": [
+    {
+      "pos": "adj",
+      "words": [
+        "ahkera",
+        "uuttera",
+        "työteliäs"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "pikkutarkka",
+        "tunnontarkka"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ylimielinen",
+        "koppava",
+        "omahyväinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "nöyrä",
+        "vaatimaton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "säästäväinen",
+        "taloudellinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kitsas",
+        "saita",
+        "pihi"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "tuhlaileva",
+        "tuhlaavainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "epämääräinen",
+        "epäselvä",
+        "hämärä"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "moniselitteinen",
+        "monitulkintainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ytimekäs",
+        "tiivis",
+        "suppea"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "monisanainen",
+        "laveasanainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "suorapuheinen",
+        "avomielinen",
+        "peittelemätön"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ovela",
+        "viekas",
+        "kavala"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "naiivi",
+        "herkkäuskoinen",
+        "sinisilmäinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kaunopuheinen",
+        "sanavalmis"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vastahakoinen",
+        "haluton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "väistämätön",
+        "vääjäämätön"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "runsas",
+        "yltäkylläinen",
+        "ylenpalttinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "niukka",
+        "vähäinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "yksitoikkoinen",
+        "tasapaksu",
+        "monotoninen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "eloisa",
+        "elävä"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vihamielinen",
+        "epäystävällinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "hyväntahtoinen",
+        "hyväsydäminen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "ilkeä",
+        "pahantahtoinen",
+        "häijy"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "seesteinen",
+        "levollinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "epävakaa",
+        "ailahteleva",
+        "oikukas"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vanhentunut",
+        "vanhanaikainen",
+        "aikansa elänyt"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "alkuperäinen",
+        "autenttinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kuvitteellinen",
+        "keksitty",
+        "fiktiivinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "periksiantamaton",
+        "hellittämätön"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "raukea",
+        "uninen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "haikea",
+        "kaihoisa",
+        "surumielinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "uhkaava",
+        "pahaenteinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "järkevä",
+        "mielekäs"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "naurettava",
+        "absurdi"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vähäpätöinen",
+        "merkityksetön",
+        "mitätön"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "arvostettu",
+        "arvossapidetty",
+        "kunnioitettu"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "suvaitsevainen",
+        "ennakkoluuloton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "jäykkä",
+        "joustamaton",
+        "taipumaton"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "läpinäkyvä",
+        "läpikuultava"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "pakollinen",
+        "velvoittava"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vapaaehtoinen",
+        "valinnainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "uhkarohkea",
+        "hurjapäinen",
+        "huimapäinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "seurallinen",
+        "sosiaalinen",
+        "ulospäinsuuntautunut"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "vaitelias",
+        "harvasanainen",
+        "sulkeutunut"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "hienostunut",
+        "sivistynyt"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kiivas",
+        "tulinen",
+        "äkkipikainen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "hyödytön",
+        "tarpeeton",
+        "turha"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "kunnianhimoinen",
+        "päämäärätietoinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "epäluuloinen",
+        "epäileväinen",
+        "skeptinen"
+      ]
+    },
+    {
+      "pos": "adj",
+      "words": [
+        "lumoava",
+        "hurmaava",
+        "viehättävä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "lievittää",
+        "helpottaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "pahentaa",
+        "huonontaa",
+        "kärjistää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kohentaa",
+        "parantaa"
+      ],
+      "hint": "tehdä paremmaksi"
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "rappeutua",
+        "heiketä",
+        "taantua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "tarkastella",
+        "tutkiskella"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "vitkastella",
+        "viivytellä",
+        "aikailla"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "viipyä",
+        "viivähtää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "sepittää",
+        "tekaista"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "mietiskellä",
+        "tuumia",
+        "aprikoida"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "sietää",
+        "kestää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "liioitella",
+        "paisutella"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "vähetä",
+        "hiipua",
+        "huveta"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kasaantua",
+        "kertyä",
+        "kumuloitua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "sirotella",
+        "ripotella",
+        "levitellä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "verhota",
+        "peittää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "nuhdella",
+        "moittia",
+        "torua",
+        "läksyttää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "suitsuttaa",
+        "ylistellä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "vedättää",
+        "jymäyttää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "estää",
+        "haitata",
+        "vaikeuttaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "yllyttää",
+        "usuttaa",
+        "provosoida"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "lepyttää",
+        "tyynnytellä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "houkutella",
+        "maanitella"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "ällistyttää",
+        "hämmästyttää",
+        "kummastuttaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "luopua",
+        "hellittää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "noudattaa",
+        "totella"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "täsmentää",
+        "tarkentaa",
+        "selventää"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kitkeä",
+        "karsia"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kompastua",
+        "kompuroida"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "laahustaa",
+        "tarpoa",
+        "rämpiä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "ahmia",
+        "hotkia",
+        "ahmaista"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "romahtaa",
+        "sortua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kohota",
+        "kivuta"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "sinnitellä",
+        "ponnistella"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "ehtyä",
+        "loppua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "sekaantua",
+        "puuttua",
+        "sotkeutua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "kaivata",
+        "ikävöidä",
+        "haikailla"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "tuhlata",
+        "haaskata"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "lannistaa",
+        "masentaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "ihannoida",
+        "palvoa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "loukkaantua",
+        "pahastua"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "hämätä",
+        "harhauttaa"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "panetella",
+        "mustamaalata",
+        "parjata"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "vaieta",
+        "hiljentyä"
+      ]
+    },
+    {
+      "pos": "verb",
+      "words": [
+        "tyrmistyttää",
+        "järkyttää"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "pattitilanne",
+        "umpikuja"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "poikkeama",
+        "epäsäännöllisyys",
+        "anomalia"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "katastrofi",
+        "suuronnettomuus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "katumus",
+        "syyllisyydentunto"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kauna",
+        "katkeruus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kiintymys",
+        "hellyys"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "myötätunto",
+        "sääli"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "koettelemus",
+        "kärsimys"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "yksimielisyys",
+        "konsensus",
+        "sopu"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "ristiriita",
+        "epäjohdonmukaisuus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kulissi",
+        "julkisivu"
+      ],
+      "hint": "näennäisyys"
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "vivahde",
+        "sävy"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "este",
+        "kompastuskivi"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "parannuskeino",
+        "lääke"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "alku",
+        "alkuvaihe"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "huipentuma",
+        "kliimaksi",
+        "huippukohta"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "uupumus",
+        "väsymys"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "vaiva",
+        "kremppa"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "hyväntekijä",
+        "suojelija",
+        "mesenaatti"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "vastustaja",
+        "vihollinen",
+        "vihamies"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "lurjus",
+        "roisto",
+        "konna",
+        "heittiö"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "aloittelija",
+        "vasta-alkaja",
+        "keltanokka",
+        "noviisi"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "konkari",
+        "veteraani"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "levottomuus",
+        "rauhattomuus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "turvapaikka",
+        "suoja",
+        "pakopaikka"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "katkelma",
+        "ote"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "ydin",
+        "pääasia"
+      ],
+      "hint": "olennaisin osa"
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "lähistö",
+        "lähiympäristö"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "runsaus",
+        "yltäkylläisyys"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "pula",
+        "niukkuus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "suorapuheisuus",
+        "avoimuus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "sinnikkyys",
+        "sitkeys"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "huijaus",
+        "petos",
+        "bluffi"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "into",
+        "innostus",
+        "kiihko"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kerskailu",
+        "leveily",
+        "rehentely"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "ahdinko",
+        "hätä",
+        "pinne"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "salaliitto",
+        "juoni"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "palkkio",
+        "korvaus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kunnia",
+        "arvostus"
+      ]
+    },
+    {
+      "pos": "noun",
+      "words": [
+        "kaaos",
+        "sekasorto"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "vahingossa",
+        "epähuomiossa",
+        "tahattomasti"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "vastahakoisesti",
+        "vastentahtoisesti"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "siksi",
+        "sen takia",
+        "sen vuoksi"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "silti",
+        "kuitenkin",
+        "siitä huolimatta"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "lisäksi",
+        "sitä paitsi"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "samanaikaisesti",
+        "yhtä aikaa",
+        "samaan aikaan"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "pääasiassa",
+        "etupäässä"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "tarmokkaasti",
+        "pontevasti"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "herkeämättä",
+        "alituiseen"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "pelkästään",
+        "ainoastaan",
+        "vain"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "hätäisesti",
+        "kiireesti",
+        "hätiköiden"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "salaa",
+        "vaivihkaa",
+        "salavihkaa"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "väitetysti",
+        "muka"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "tuon tuostakin",
+        "vähän väliä"
+      ]
+    },
+    {
+      "pos": "adv",
+      "words": [
+        "yhä",
+        "edelleen",
+        "vieläkin"
+      ]
+    }
+  ]
+}
