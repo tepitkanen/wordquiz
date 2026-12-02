@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { getReviewWords, saveRound } from "@/app/actions/progress";
 import { authClient } from "@/lib/auth-client";
@@ -20,8 +19,9 @@ import { MY_WORDS, REVIEW, toPair, type Answer, type ReviewPair } from "@/lib/pr
 import { buildReviewRound, buildRound, DIRECTION_LABELS, type Direction, type Question } from "@/lib/quiz";
 import { BEFORE_SIGN_IN_EVENT, stashRound, takeStashedRound, type Miss } from "@/lib/resume";
 import { STRINGS, uiLangFor, type UiLang } from "@/lib/strings";
+import { Breadcrumb } from "./Breadcrumb";
 import { StarButton } from "./StarButton";
-import { primaryBtn, secondaryBtn, textLink, toggleBase, toggleOff, toggleOn } from "./styles";
+import { primaryBtn, secondaryBtn, toggleBase, toggleOff, toggleOn } from "./styles";
 import { useSavedWords, type SavedNotice as SavedNoticeKind } from "./useSavedWords";
 
 const ROUND_LENGTH = 10;
@@ -221,6 +221,13 @@ export default function Quiz({ direction }: { direction: Direction }) {
   if (screen === "start") {
     return (
       <section lang={ui} className="flex flex-col gap-8">
+        <Breadcrumb
+          label={t.breadcrumb}
+          items={[
+            { href: "/", label: t.home },
+            { href: "/translations", label: t.translations },
+          ]}
+        />
         <header className="text-center">
           <h1
             ref={focusRef}
@@ -233,12 +240,7 @@ export default function Quiz({ direction }: { direction: Direction }) {
           <p className="mt-2 text-slate-600 dark:text-slate-400">
             {t.subtitle}
           </p>
-          <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm">
-            <span className="font-semibold">{DIRECTION_LABELS[direction]}</span>
-            <Link href="/" className={textLink}>
-              ← {t.back}
-            </Link>
-          </p>
+          <p className="mt-4 text-sm font-semibold">{DIRECTION_LABELS[direction]}</p>
         </header>
 
         <fieldset className="flex flex-col gap-3">
