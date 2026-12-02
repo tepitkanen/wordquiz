@@ -10,7 +10,8 @@ A small multiple-choice vocabulary quiz for practising Finnish and English words
 - **Five topics, each at the same three difficulties** – pick a difficulty and optionally a topic (e.g. Literary + Medium):
   - Tarinat (literary: story, poetic and old-fashioned words), Matkailu (travel), Ruoka (food) and Urheilu (sports): 300 word pairs per difficulty
   - Erikoissanasto (specialist: law, medicine, finance, science and computing): 500 word pairs per difficulty, with the field shown on each question
-- **Both directions** – choose Finnish → English or English → Finnish on the front page
+- **Both directions** – choose Finnish → English or English → Finnish under Translations
+- **Synonyms quiz** – pick a synonym in the same language (`iso` → `suuri`, `big` → `large`), in Finnish or English, at three difficulties; the feedback shows the whole synonym group
 - **10-question rounds** with four answer options per question
 - **Smarter wrong answers** – distractors come from the same word class (verbs vs. other words), so you can't guess from the form alone; Specialist distractors also come from the same field
 - **Results screen** listing missed words with your answer and the correct one
@@ -66,9 +67,14 @@ The quiz works without any setup. Signing in needs these environment variables i
 
 ```
 app/
-  page.tsx                  Front page: logo and direction choice
+  page.tsx                  Front page: logo, Translations / Synonyms
+  translations/page.tsx     Direction choice
+  synonyms/page.tsx         Synonym language choice
   quiz/[direction]/page.tsx Quiz page for /quiz/fi-en and /quiz/en-fi
+  synonyms/[lang]/page.tsx  Synonym quiz page for /synonyms/fi and /synonyms/en
   Quiz.tsx                  Quiz UI: level, question and result screens
+  SynonymQuiz.tsx           Synonym quiz UI
+  Breadcrumb.tsx            Breadcrumb links back up the pages
   SchemePicker.tsx          Colour scheme dropdown
   AccountMenu.tsx           Sign-in button / signed-in user menu
   actions/progress.ts       Server action: save a round and update missed words
@@ -82,9 +88,11 @@ data/
   hard.json
   topics/         One file per topic: { "easy": [...], "medium": [...], "hard": [...] }
     literary.json, specialist.json, travel.json, food.json, sports.json
+  synonyms/       fi.json, en.json: synonym groups per difficulty
 lib/
   levels.ts       Difficulties, topics, fields, and the word list for each combination
   quiz.ts         Directions, shuffling and question/round generation
+  synonyms.ts     Synonym lists and question/round generation
   strings.ts      Quiz interface text in Finnish and English
   schemes.ts      Colour schemes
   progress.ts     Review-list rules and saveRound input validation
@@ -99,3 +107,5 @@ lib/
 Words are `{ "en": "...", "fi": "..." }` pairs. The general lists are arrays in `data/easy.json`, `medium.json` and `hard.json`; each topic file in `data/topics/` holds an `easy`, `medium` and `hard` array. Specialist words also have a `"field"` (`law`, `medicine`, `finance`, `science` or `computing`). Verbs are written with a leading `to` (e.g. `"to run"`) so they're grouped together when picking wrong answers.
 
 The tests in `data/data.test.ts` check each list's size (1000 per general difficulty, 300 per topic difficulty, 500 per Specialist difficulty with 100 per field), at least 40 verbs and 40 other words per list, no empty or untrimmed strings, no duplicates, and that no English or Finnish word appears in more than one list. Run `npm test` after editing.
+
+Synonym groups live in `data/synonyms/fi.json` and `en.json`, each with an `easy`, `medium` and `hard` array of `{ "pos": "adj", "words": ["big", "large"], "hint": "..." }` (2–4 words; `pos` is `verb`, `adj`, `noun` or `adv`; `hint` is optional and names the meaning of an ambiguous word). `data/synonyms.test.ts` checks 150 groups per difficulty, the word format, at least 10 groups per part of speech used, and that no word is in two groups.

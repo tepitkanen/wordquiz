@@ -92,17 +92,21 @@ describe("start screen", () => {
     expect(screen.getByRole("button", { name: "Hard" })).toHaveAttribute("aria-pressed", "false");
   });
 
-  it("shows the chosen direction and a link back to the front page", () => {
+  it("shows the chosen direction and a breadcrumb back up", () => {
     render(<Quiz direction="fi-en" />);
     expect(screen.getByText("Suomi → English")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Takaisin/ })).toHaveAttribute("href", "/");
+    const crumbs = within(screen.getByRole("navigation", { name: "Murupolku" })).getAllByRole("link");
+    expect(crumbs.map((l) => [l.textContent, l.getAttribute("href")])).toEqual([
+      ["Etusivu", "/"],
+      ["Käännökset", "/translations"],
+    ]);
   });
 
   it("uses an English interface for English → Suomi", () => {
     render(<Quiz direction="en-fi" />);
     expect(screen.getByRole("group", { name: "Difficulty" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Start" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Back/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Translations" })).toBeInTheDocument();
     expect(screen.queryByText(/Aloita|Vaikeustaso/)).not.toBeInTheDocument();
   });
 

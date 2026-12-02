@@ -8,12 +8,12 @@ vi.mock("./WordOfTheDayTeaser", () => ({
   TeaserPlaceholder: () => null,
 }));
 
-it("offers both directions, Suomi → English first", () => {
+it("offers translations first, then synonyms", () => {
   render(<Home />);
   const links = screen.getAllByRole("link");
-  expect(links.map((l) => l.textContent)).toEqual(["Suomi → English", "English → Suomi"]);
-  expect(links[0]).toHaveAttribute("href", "/quiz/fi-en");
-  expect(links[1]).toHaveAttribute("href", "/quiz/en-fi");
+  expect(links.map((l) => l.textContent)).toEqual(["Käännökset / Translations", "Synonyymit / Synonyms"]);
+  expect(links[0]).toHaveAttribute("href", "/translations");
+  expect(links[1]).toHaveAttribute("href", "/synonyms");
 });
 
 it("shows the logo with the app name as the main heading", () => {
@@ -23,8 +23,8 @@ it("shows the logo with the app name as the main heading", () => {
   expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
 });
 
-it("groups the direction links for screen readers", () => {
+it("groups the quiz links for screen readers", () => {
   render(<Home />);
-  expect(screen.getByRole("navigation", { name: "Suunta / Direction" })).toBeInTheDocument();
+  expect(screen.getByRole("navigation", { name: "Visa / Quiz" })).toBeInTheDocument();
   expect(screen.getAllByRole("heading")).toHaveLength(1);
 });

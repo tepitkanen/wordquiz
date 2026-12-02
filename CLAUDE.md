@@ -13,8 +13,10 @@ Finnish–English multiple-choice word quiz. Next.js 16 App Router, React 19, Ty
 Run test + lint (+ build for routing/config changes) before calling work done.
 
 ## How the app fits together
-- `/` (`app/page.tsx`) – front page: logo + two direction links. Server component.
+- `/` (`app/page.tsx`) – front page: logo + Translations / Synonyms links + word-of-the-day teaser. Server component.
+- `/translations` (`app/translations/page.tsx`) – the two direction links; `/synonyms` (`app/synonyms/page.tsx`) – the two language links. Both static and bilingual, with a `Breadcrumb` (`app/Breadcrumb.tsx`) home. The quiz start screens show `Home › Translations` / `Home › Synonyms` in the UI language.
 - `/quiz/[direction]` (`app/quiz/[direction]/page.tsx`) – `fi-en` / `en-fi`, prerendered via `generateStaticParams`; unknown values → `notFound()`.
+- `/synonyms/[lang]` (`app/synonyms/[lang]/page.tsx`) – `fi` / `en`, built like the quiz route. `app/SynonymQuiz.tsx` (client): start (difficulty) → quiz → result; UI language = quiz language. Logic in `lib/synonyms.ts`: `makeSynonymQuestion` takes the prompt and the answer from one group and one word from each of 3 other groups of the same `pos`; feedback and results show the group's other members (`others`) and `hint`. Synonym rounds are not saved, starred or reviewed (the progress tables key on `en`+`fi`); starring groups ("My synonyms") is planned as phase 2.
 - `app/Quiz.tsx` – client component, a screen state machine: `start` (level choice) → `quiz` → `result`. Direction comes in as a prop.
 - `lib/quiz.ts` – `DIRECTIONS`, `DIRECTION_LABELS`, `isDirection`, round/question generation.
 - `lib/levels.ts` – `DIFFICULTIES`, `TOPICS`, `FIELDS` and their bilingual labels. A `Level` key is a difficulty (`"easy"`) or topic-difficulty (`"food-medium"`); `levelFor`/`parseLevel` convert, `LEVELS[level]` gives label + words. The start screen picks a difficulty and an optional topic (None = general list).
@@ -35,6 +37,7 @@ Run test + lint (+ build for routing/config changes) before calling work done.
 - Tag text in the other language with `lang` (`lang="fi"` etc.) for screen readers.
 - Keep accessibility patterns: real buttons/links, focus moves to the screen heading on screen change, `aria-live` feedback.
 - Word data: `{ "en", "fi" }` pairs; verbs start with `to `. General lists in `data/{easy,medium,hard}.json`; topics in `data/topics/<topic>.json` as `{ easy, medium, hard }`. Specialist words carry `field` (wrong options come from the same field, see `makeQuestion`). Brackets for disambiguation go in `en` only. `data/data.test.ts` enforces counts (1000 per general level, 300 per topic tier, 500 per Specialist tier = 100 per field), ≥40 verbs and non-verbs per list, no duplicates and no cross-list repeats.
+- Synonym data: `data/synonyms/{fi,en}.json` as `{ easy, medium, hard }` of groups `{ "pos": "verb"|"adj"|"noun"|"adv", "words": [2–4], "hint"? }`. Lowercase; English verbs as `to …`, Finnish verbs in the first infinitive. Every word must suit its tier (any member can be the prompt). Hints are in the group's own language, only for words with another common meaning. `data/synonyms.test.ts` enforces 150 groups per tier, ≥10 groups per used `pos`, and no word in two groups within a language.
 
 ## Next.js 16 gotchas (cacheComponents + partialPrefetching are on)
 - Read the docs in `node_modules/next/dist/docs/` before using a Next API; much differs from older versions.

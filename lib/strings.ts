@@ -10,7 +10,13 @@ export function uiLangFor(direction: Direction): UiLang {
 
 type Strings = {
   subtitle: string;
-  back: string;
+  home: string;
+  translations: string;
+  synonyms: string;
+  breadcrumb: string;
+  synonymSubtitle: string;
+  pickSynonym: string;
+  alsoSynonyms: string;
   difficulty: string;
   topic: string;
   noTopic: string;
@@ -39,7 +45,13 @@ type Strings = {
 export const STRINGS: Record<UiLang, Strings> = {
   fi: {
     subtitle: "Suomi–englanti-sanavisa",
-    back: "Takaisin",
+    home: "Etusivu",
+    translations: "Käännökset",
+    synonyms: "Synonyymit",
+    breadcrumb: "Murupolku",
+    synonymSubtitle: "Synonyymivisa",
+    pickSynonym: "Valitse synonyymi",
+    alsoSynonyms: "Myös",
     difficulty: "Vaikeustaso",
     topic: "Aihe",
     noTopic: "Yleinen",
@@ -66,7 +78,13 @@ export const STRINGS: Record<UiLang, Strings> = {
   },
   en: {
     subtitle: "Finnish–English word quiz",
-    back: "Back",
+    home: "Home",
+    translations: "Translations",
+    synonyms: "Synonyms",
+    breadcrumb: "Breadcrumb",
+    synonymSubtitle: "Synonym quiz",
+    pickSynonym: "Pick a synonym",
+    alsoSynonyms: "Also",
     difficulty: "Difficulty",
     topic: "Topic",
     noTopic: "General",

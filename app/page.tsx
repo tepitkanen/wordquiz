@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { DIRECTIONS, DIRECTION_LABELS } from "@/lib/quiz";
+import { Bi } from "./Bi";
 import { Logo } from "./Logo";
 import { choiceLink } from "./styles";
 import { TeaserPlaceholder, WordOfTheDayTeaser } from "./WordOfTheDayTeaser";
@@ -15,12 +15,13 @@ export default function Home() {
             Sanavisa
           </h1>
         </header>
-        <nav aria-label="Suunta / Direction" className="flex flex-col gap-3">
-          {DIRECTIONS.map((d) => (
-            <Link key={d} href={`/quiz/${d}`} prefetch={true} className={choiceLink}>
-              {DIRECTION_LABELS[d]}
-            </Link>
-          ))}
+        <nav aria-label="Visa / Quiz" className="flex flex-col gap-3">
+          <Link href="/translations" prefetch={true} className={choiceLink}>
+            <Bi fi="Käännökset" en="Translations" />
+          </Link>
+          <Link href="/synonyms" prefetch={true} className={choiceLink}>
+            <Bi fi="Synonyymit" en="Synonyms" />
+          </Link>
         </nav>
         <Suspense fallback={<TeaserPlaceholder />}>
           <WordOfTheDayTeaser />
