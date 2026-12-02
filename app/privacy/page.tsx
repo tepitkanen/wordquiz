@@ -36,11 +36,11 @@ export default function PrivacyPage() {
             <li>Google-tilisi nimi, sähköpostiosoite ja profiilikuvan linkki</li>
             <li>kirjautumisistunto: selaimen tunniste ja IP-osoite</li>
             <li>pelatut kierrokset (suunta, taso, pisteet, aika)</li>
-            <li>väärin vastatut sanat kertausta varten ja tähdellä merkityt omat sanasi</li>
+            <li>väärin vastatut sanat kertausta varten sekä tähdellä merkityt omat sanasi ja synonyymisi</li>
           </ul>
           <h3 className={sectionHeading}>Miksi</h3>
           <p>
-            Jotta tilastosi, kertauslistasi ja omat sanasi seuraavat sinua laitteelta toiselle. Tietoja ei käytetä
+            Jotta tilastosi, kertauslistasi ja omat listasi seuraavat sinua laitteelta toiselle. Tietoja ei käytetä
             mainontaan, eikä niitä myydä tai luovuteta muille.
           </p>
           <h3 className={sectionHeading}>Missä</h3>
@@ -78,11 +78,11 @@ export default function PrivacyPage() {
             <li>your Google name, email address and profile picture link</li>
             <li>your sign-in session: browser identifier and IP address</li>
             <li>the rounds you play (direction, level, score, time)</li>
-            <li>words you missed, for review, and the words you starred</li>
+            <li>words you missed, for review, and the words and synonyms you starred</li>
           </ul>
           <h3 className={sectionHeading}>Why</h3>
           <p>
-            So your stats, review list and starred words follow you across devices. The data isn&apos;t used for
+            So your stats, review list and your own lists follow you across devices. The data isn&apos;t used for
             advertising, and it isn&apos;t sold or shared with anyone.
           </p>
           <h3 className={sectionHeading}>Where</h3>

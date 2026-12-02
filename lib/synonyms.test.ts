@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   SYNONYMS,
+  buildSavedSynonymRound,
   buildSynonymRound,
+  findSynonymGroup,
+  groupKey,
   isSynonymLang,
   makeSynonymQuestion,
+  parseSavedSynonymInput,
   type SynonymGroup,
 } from "./synonyms";
 
@@ -79,6 +83,41 @@ describe("buildSynonymRound", () => {
     const round = buildSynonymRound(SYNONYMS.fi.hard, 10);
     expect(round).toHaveLength(10);
     for (const q of round) expect(new Set(q.options).size).toBe(4);
+  });
+});
+
+describe("starred groups", () => {
+  const medium = SYNONYMS.en.medium[3];
+  const key = groupKey(medium);
+
+  it("keys a question by its group's first word", () => {
+    expect(makeSynonymQuestion(groups, 2).key).toBe("fast");
+  });
+
+  it("finds a group by language and key", () => {
+    expect(findSynonymGroup("en", key)).toEqual({ difficulty: "medium", index: 3, group: medium });
+    expect(findSynonymGroup("fi", key)).toBeNull();
+    expect(findSynonymGroup("en", "no such word")).toBeNull();
+  });
+
+  it("accepts only a known language and the key of a current group", () => {
+    expect(parseSavedSynonymInput({ lang: "en", key })).toEqual({ lang: "en", key });
+    // Any member other than the first isn't a key.
+    expect(parseSavedSynonymInput({ lang: "en", key: medium.words[1] })).toBeNull();
+    expect(parseSavedSynonymInput({ lang: "sv", key })).toBeNull();
+    expect(parseSavedSynonymInput({ lang: "en", key: 1 })).toBeNull();
+    expect(parseSavedSynonymInput(null)).toBeNull();
+  });
+
+  it("builds a My synonyms round from the starred groups, with wrong options from each group's own tier", () => {
+    const keys = [...SYNONYMS.fi.easy.slice(0, 3), ...SYNONYMS.fi.hard.slice(0, 3)].map(groupKey);
+    const round = buildSavedSynonymRound("fi", [...keys, "no such word"], 10);
+    expect(round.map((q) => q.key).sort()).toEqual([...keys].sort());
+    for (const q of round) {
+      const tier = SYNONYMS.fi[findSynonymGroup("fi", q.key)!.difficulty].flatMap((g) => g.words);
+      for (const o of q.options) expect(tier).toContain(o);
+    }
+    expect(buildSavedSynonymRound("fi", keys, 4)).toHaveLength(4);
   });
 });
 

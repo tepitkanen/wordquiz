@@ -1,6 +1,6 @@
 import fi from "@/data/synonyms/fi.json";
 import en from "@/data/synonyms/en.json";
-import type { Difficulty } from "./levels";
+import { DIFFICULTIES, type Difficulty } from "./levels";
 import { shuffle, type Question } from "./quiz";
 
 export type PartOfSpeech = "verb" | "adj" | "noun" | "adv";
@@ -24,8 +24,48 @@ export function isSynonymLang(s: string): s is SynonymLang {
 
 export const SYNONYMS = { fi, en } as Record<SynonymLang, Record<Difficulty, SynonymGroup[]>>;
 
-/** The group's hint, and its members besides the prompt and the answer, for the feedback. */
-export type SynonymQuestion = Question & { hint?: string; others: string[] };
+/**
+ * `key` identifies the group (for starring); `hint` and `others` (its members besides
+ * the prompt and the answer) are shown in the feedback.
+ */
+export type SynonymQuestion = Question & { key: string; hint?: string; others: string[] };
+
+/**
+ * A group's stable id: its first word. Unique within a language, because no word
+ * is in two groups (data/synonyms.test.ts checks this).
+ */
+export const groupKey = (group: SynonymGroup) => group.words[0];
+
+/** The most synonym groups a user can star into "My synonyms". */
+export const MAX_SAVED_SYNONYMS = 500;
+
+/** A starred group: its language and key. */
+export type SavedSynonym = { lang: SynonymLang; key: string };
+
+type GroupRef = { difficulty: Difficulty; index: number };
+let refsByKey: Record<SynonymLang, Map<string, GroupRef>> | null = null;
+
+/** Where a group sits in the word lists (its tier and index), or null if it's in none. */
+export function findSynonymGroup(lang: SynonymLang, key: string): (GroupRef & { group: SynonymGroup }) | null {
+  if (!refsByKey) {
+    refsByKey = { fi: new Map(), en: new Map() };
+    for (const l of SYNONYM_LANGS) {
+      for (const difficulty of DIFFICULTIES) {
+        SYNONYMS[l][difficulty].forEach((g, index) => refsByKey![l].set(groupKey(g), { difficulty, index }));
+      }
+    }
+  }
+  const ref = refsByKey[lang].get(key);
+  return ref ? { ...ref, group: SYNONYMS[lang][ref.difficulty][ref.index] } : null;
+}
+
+/** Validates an untrusted starred group: a known language and the key of a current group. */
+export function parseSavedSynonymInput(input: unknown): SavedSynonym | null {
+  if (typeof input !== "object" || input === null) return null;
+  const { lang, key } = input as Record<string, unknown>;
+  if (typeof lang !== "string" || !isSynonymLang(lang) || typeof key !== "string") return null;
+  return findSynonymGroup(lang, key) ? { lang, key } : null;
+}
 
 const OPTION_COUNT = 4;
 
@@ -52,6 +92,7 @@ export function makeSynonymQuestion(
     prompt,
     correct,
     options: shuffle([correct, ...wrong]),
+    key: groupKey(group),
     others,
     ...(group.hint ? { hint: group.hint } : {}),
   };
@@ -64,4 +105,14 @@ export function buildSynonymRound(
 ): SynonymQuestion[] {
   const indices = shuffle(groups.map((_, i) => i)).slice(0, count);
   return indices.map((i) => makeSynonymQuestion(groups, i));
+}
+
+/**
+ * A "My synonyms" round: up to `count` of the starred groups at random. Each
+ * question's wrong options come from its group's own tier. Unknown keys are skipped.
+ */
+export function buildSavedSynonymRound(lang: SynonymLang, keys: readonly string[], count: number): SynonymQuestion[] {
+  return shuffle(keys.flatMap((key) => findSynonymGroup(lang, key) ?? []))
+    .slice(0, count)
+    .map(({ difficulty, index }) => makeSynonymQuestion(SYNONYMS[lang][difficulty], index));
 }
