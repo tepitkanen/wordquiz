@@ -17,6 +17,10 @@ type Strings = {
   synonymSubtitle: string;
   pickSynonym: string;
   alsoSynonyms: string;
+  mySynonyms: string;
+  addToMySynonyms: string;
+  mySynonymsFull: string;
+  saveSynonymFailed: string;
   difficulty: string;
   topic: string;
   noTopic: string;
@@ -52,6 +56,10 @@ export const STRINGS: Record<UiLang, Strings> = {
     synonymSubtitle: "Synonyymivisa",
     pickSynonym: "Valitse synonyymi",
     alsoSynonyms: "Myös",
+    mySynonyms: "Omat synonyymit",
+    addToMySynonyms: "Lisää omiin synonyymeihin",
+    mySynonymsFull: "Omat synonyymit on täynnä (500 ryhmää).",
+    saveSynonymFailed: "Synonyymien tallennus epäonnistui.",
     difficulty: "Vaikeustaso",
     topic: "Aihe",
     noTopic: "Yleinen",
@@ -85,6 +93,10 @@ export const STRINGS: Record<UiLang, Strings> = {
     synonymSubtitle: "Synonym quiz",
     pickSynonym: "Pick a synonym",
     alsoSynonyms: "Also",
+    mySynonyms: "My synonyms",
+    addToMySynonyms: "Add to my synonyms",
+    mySynonymsFull: "My synonyms is full (500 groups).",
+    saveSynonymFailed: "Couldn't save the synonyms.",
     difficulty: "Difficulty",
     topic: "Topic",
     noTopic: "General",

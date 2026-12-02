@@ -5,10 +5,11 @@ import { desc, eq, sql } from "drizzle-orm";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { missedWord, round, savedWord } from "@/lib/db/schema";
+import { missedWord, round, savedSynonym, savedWord } from "@/lib/db/schema";
 import { levelOfPair } from "@/lib/progress";
 import { isDirection } from "@/lib/quiz";
 import { summarizeLevels } from "@/lib/stats";
+import { findSynonymGroup, isSynonymLang } from "@/lib/synonyms";
 import { Bi } from "../Bi";
 import { textLink } from "../styles";
 import { SignInPrompt } from "./SignInPrompt";
@@ -40,12 +41,12 @@ export default function StatsPage({ searchParams }: PageProps<"/stats">) {
         </Suspense>
         <footer className="border-t border-slate-200 pt-4 text-sm text-slate-600 dark:border-slate-700 dark:text-slate-400">
           <p lang="fi">
-            Tallennamme Google-tilisi nimen, sähköpostin ja profiilikuvan linkin sekä kierroksesi, virheesi ja omat sanasi,
+            Tallennamme Google-tilisi nimen, sähköpostin ja profiilikuvan linkin sekä kierroksesi, virheesi, omat sanasi ja omat synonyymisi,
             jotta tilastosi ja kertauslistasi seuraavat sinua laitteelta toiselle. Voit poistaa kaiken milloin
             tahansa.
           </p>
           <p className="mt-2">
-            We store your Google name, email and profile picture link, plus your rounds, missed words and starred words, so
+            We store your Google name, email and profile picture link, plus your rounds, missed words, starred words and starred synonyms, so
             your stats and review list follow you across devices. You can delete it all at any time.
           </p>
           <p className="mt-2">
@@ -78,7 +79,7 @@ async function StatsForUser({ searchParams }: Pick<PageProps<"/stats">, "searchP
 }
 
 async function loadStats(userId: string): Promise<StatsData> {
-  const [levelRows, recentRows, missedRows, savedRows] = await Promise.all([
+  const [levelRows, recentRows, missedRows, savedRows, synonymRows] = await Promise.all([
     db
       .select({
         direction: round.direction,
@@ -118,6 +119,10 @@ async function loadStats(userId: string): Promise<StatsData> {
       .from(savedWord)
       .where(eq(savedWord.userId, userId))
       .orderBy(desc(savedWord.addedAt)),
+    db
+      .select({ lang: savedSynonym.lang, key: savedSynonym.groupKey })
+      .from(savedSynonym)
+      .where(eq(savedSynonym.userId, userId)),
   ]);
 
   const knownDirection = <T extends { direction: string }>(rows: T[]) =>
@@ -131,6 +136,14 @@ async function loadStats(userId: string): Promise<StatsData> {
     saved: savedRows.flatMap(({ en, fi }) => {
       const level = levelOfPair({ en, fi });
       return level ? [{ en, fi, level }] : [];
+    }),
+    // Groups no longer in any list are left out too; the words are looked up here, on the server.
+    savedSynonyms: synonymRows.flatMap(({ lang, key }) => {
+      if (!isSynonymLang(lang)) return [];
+      const found = findSynonymGroup(lang, key);
+      if (!found) return [];
+      const { group, difficulty } = found;
+      return [{ lang, key, words: group.words, difficulty, ...(group.hint ? { hint: group.hint } : {}) }];
     }),
   };
 }

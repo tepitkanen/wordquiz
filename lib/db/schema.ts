@@ -125,3 +125,18 @@ export const savedWord = pgTable(
   },
   (table) => [primaryKey({ columns: [table.userId, table.en, table.fi] })],
 );
+
+// "My synonyms": a user's starred synonym groups, keyed by language and the group's
+// first word (lib/synonyms.ts groupKey). Capped at MAX_SAVED_SYNONYMS by the server action.
+export const savedSynonym = pgTable(
+  "saved_synonym",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    lang: text("lang").notNull(),
+    groupKey: text("group_key").notNull(),
+    addedAt: timestamp("added_at").defaultNow().notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.lang, table.groupKey] })],
+);

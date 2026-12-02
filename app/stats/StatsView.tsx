@@ -2,7 +2,9 @@ import { DIRECTION_LABELS, type Direction } from "@/lib/quiz";
 import type { ReviewPair } from "@/lib/progress";
 import { formatPlayedAt, roundLevelLabel, type LevelStats } from "@/lib/stats";
 import { Bi } from "../Bi";
+import { Collapsible } from "./Collapsible";
 import { DeleteMyData } from "./DeleteMyData";
+import { MySynonymsList, type SavedSynonymRow } from "./MySynonymsList";
 import { MyWordsList } from "./MyWordsList";
 
 export type RecentRound = { direction: Direction; level: string; score: number; total: number; playedAt: Date };
@@ -13,6 +15,7 @@ export type StatsData = {
   recent: RecentRound[];
   missed: MostMissed[];
   saved: ReviewPair[];
+  savedSynonyms: SavedSynonymRow[];
 };
 
 const card = "rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800";
@@ -21,7 +24,7 @@ const td = "px-2 py-2";
 const muted = "text-slate-600 dark:text-slate-400";
 
 /** The signed-in stats page body. Bilingual: no quiz direction is known here. */
-export function StatsView({ levels, recent, missed, saved }: StatsData) {
+export function StatsView({ levels, recent, missed, saved, savedSynonyms }: StatsData) {
   return (
     <div className="flex flex-col gap-10">
       <section aria-labelledby="stats-levels" className="flex flex-col gap-3">
@@ -135,11 +138,31 @@ export function StatsView({ levels, recent, missed, saved }: StatsData) {
         )}
       </section>
 
-      <section aria-labelledby="stats-my-words" className="flex flex-col gap-3">
-        <h2 id="stats-my-words" className="text-xl font-semibold">
-          <Bi fi="Omat sanat" en="My words" /> ({saved.length})
+      <section aria-labelledby="stats-my-lists" className="flex flex-col gap-3">
+        <h2 id="stats-my-lists" className="text-xl font-semibold">
+          <Bi fi="Omat listat" en="My lists" /> ({saved.length + savedSynonyms.length})
         </h2>
-        <MyWordsList initial={saved} />
+        {saved.length + savedSynonyms.length === 0 ? (
+          <p className={muted}>
+            <Bi
+              fi="Et ole vielä lisännyt listoihisi mitään. Lisää sanoja tai synonyymejä painamalla sanan vieressä olevaa tähteä visan aikana."
+              en="You haven't added anything to your lists yet. Add words or synonyms by clicking the star next to the words during a quiz."
+            />
+          </p>
+        ) : (
+          <div className="flex flex-col gap-2">
+            {saved.length > 0 && (
+              <Collapsible label={<Bi fi="Käännökset" en="Translations" />} count={saved.length}>
+                <MyWordsList initial={saved} />
+              </Collapsible>
+            )}
+            {savedSynonyms.length > 0 && (
+              <Collapsible label={<Bi fi="Synonyymit" en="Synonyms" />} count={savedSynonyms.length}>
+                <MySynonymsList initial={savedSynonyms} />
+              </Collapsible>
+            )}
+          </div>
+        )}
       </section>
 
       <section aria-labelledby="stats-delete" className="flex flex-col items-start gap-3">

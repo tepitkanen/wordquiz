@@ -10,11 +10,16 @@ vi.mock("@/app/actions/words", () => ({
   getSavedWords: vi.fn(() => Promise.resolve([])),
   setSavedWord: vi.fn(),
 }));
+vi.mock("@/app/actions/synonyms", () => ({
+  getSavedSynonyms: vi.fn(() => Promise.resolve([])),
+  setSavedSynonym: vi.fn(),
+}));
 
+import { setSavedSynonym } from "@/app/actions/synonyms";
 import { setSavedWord } from "@/app/actions/words";
 import { LEVELS } from "@/lib/levels";
 
-const empty = { levels: [], recent: [], missed: [], saved: [] };
+const empty = { levels: [], recent: [], missed: [], saved: [], savedSynonyms: [] };
 
 describe("StatsView", () => {
   it("shows empty states and the delete button with no data", () => {
@@ -43,6 +48,7 @@ describe("StatsView", () => {
           { direction: "en-fi", en: "cat", fi: "kissa", missCount: 1 },
         ]}
         saved={[]}
+        savedSynonyms={[]}
       />,
     );
 
@@ -73,7 +79,8 @@ describe("StatsView", () => {
     const w = LEVELS.easy.words[0];
     render(<StatsView {...empty} saved={[{ en: w.en, fi: w.fi, level: "easy" }]} />);
 
-    const section = screen.getByRole("region", { name: /My words \(1\)/ });
+    const section = screen.getByRole("region", { name: /My lists \(1\)/ });
+    await user.click(within(section).getByText("Käännökset"));
     await user.click(within(section).getByText("Yleinen"));
     expect(within(section).getByRole("listitem")).toHaveTextContent(`${w.fi} / ${w.en}Helppo / Easy`);
     const star = within(section).getByRole("button", { name: `Omat sanat / My words: ${w.fi}` });
@@ -97,8 +104,13 @@ describe("StatsView", () => {
         saved={[word("food-hard", 0), word("hard", 0), word("food-easy", 0), word("easy", 0), word("food-easy", 1)]}
       />,
     );
-    const section = screen.getByRole("region", { name: /My words \(5\)/ });
-    const groups = section.querySelectorAll("details");
+    const section = screen.getByRole("region", { name: /My lists \(5\)/ });
+    const sections = section.querySelectorAll(":scope > div > details");
+    // Only non-empty kinds are shown.
+    expect([...sections].map((d) => d.querySelector("summary")!.textContent)).toEqual([
+      "▸Käännökset / Translations (5)",
+    ]);
+    const groups = sections[0].querySelectorAll("details");
     // Start-screen order (General first), empty topics left out.
     expect([...groups].map((d) => d.querySelector("summary")!.textContent)).toEqual([
       "▸Yleinen / General (2)",
@@ -118,8 +130,46 @@ describe("StatsView", () => {
     expect(order).toEqual([...easy, LEVELS["food-hard"].words[0].fi]);
   });
 
-  it("says how to add words when My words is empty", () => {
+  it("says how to add words when My lists is empty", () => {
     render(<StatsView {...empty} />);
-    expect(screen.getByText(/clicking the star next to the words during a quiz/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /My lists \(0\)/ })).toBeInTheDocument();
+    expect(screen.getByText(/Add words or synonyms by clicking the star/)).toBeInTheDocument();
+    expect(screen.queryByText("Käännökset")).toBeNull();
+  });
+
+  it("lists starred synonym groups per language, with stars that unstar a group", async () => {
+    const user = userEvent.setup();
+    vi.mocked(setSavedSynonym).mockResolvedValue("ok");
+    render(
+      <StatsView
+        {...empty}
+        savedSynonyms={[
+          { lang: "en", key: "light", words: ["light", "weightless"], hint: "not heavy", difficulty: "easy" },
+          { lang: "fi", key: "työläs", words: ["työläs", "vaivalloinen"], difficulty: "hard" },
+          { lang: "fi", key: "iso", words: ["iso", "suuri"], difficulty: "easy" },
+        ]}
+      />,
+    );
+    const section = screen.getByRole("region", { name: /My lists \(3\)/ });
+    await user.click(within(section).getByText("Synonyymit"));
+    const langs = section.querySelectorAll(":scope > div > details details");
+    // Finnish first, then English.
+    expect([...langs].map((d) => d.querySelector("summary")!.textContent)).toEqual(["▸Suomi (2)", "▸English (1)"]);
+
+    await user.click(within(langs[0] as HTMLElement).getByText("Suomi"));
+    // Easy groups before hard ones.
+    const rowText = (li: HTMLElement) => li.firstElementChild!.textContent;
+    expect(within(langs[0] as HTMLElement).getAllByRole("listitem").map(rowText)).toEqual([
+      "iso, suuriHelppo / Easy",
+      "työläs, vaivalloinenVaikea / Hard",
+    ]);
+    await user.click(within(langs[1] as HTMLElement).getByText("English"));
+    expect(within(langs[1] as HTMLElement).getByRole("listitem")).toHaveTextContent("light, weightless (not heavy)");
+
+    const star = within(section).getByRole("button", { name: "Omat synonyymit / My synonyms: light" });
+    expect(star).toHaveAttribute("aria-pressed", "true");
+    await user.click(star);
+    expect(star).toHaveAttribute("aria-pressed", "false");
+    expect(setSavedSynonym).toHaveBeenLastCalledWith({ lang: "en", key: "light" }, false);
   });
 });

@@ -11,7 +11,7 @@ A small multiple-choice vocabulary quiz for practising Finnish and English words
   - Tarinat (literary: story, poetic and old-fashioned words), Matkailu (travel), Ruoka (food) and Urheilu (sports): 300 word pairs per difficulty
   - Erikoissanasto (specialist: law, medicine, finance, science and computing): 500 word pairs per difficulty, with the field shown on each question
 - **Both directions** – choose Finnish → English or English → Finnish under Translations
-- **Synonyms quiz** – pick a synonym in the same language (`iso` → `suuri`, `big` → `large`), in Finnish or English, at three difficulties; the feedback shows the whole synonym group
+- **Synonyms quiz** – pick a synonym in the same language (`iso` → `suuri`, `big` → `large`), in Finnish or English, at three difficulties; the feedback shows the whole synonym group, and signed-in users can star groups into "My synonyms" and play a round of them
 - **10-question rounds** with four answer options per question
 - **Smarter wrong answers** – distractors come from the same word class (verbs vs. other words), so you can't guess from the form alone; Specialist distractors also come from the same field
 - **Results screen** listing missed words with your answer and the correct one
@@ -78,6 +78,7 @@ app/
   SchemePicker.tsx          Colour scheme dropdown
   AccountMenu.tsx           Sign-in button / signed-in user menu
   actions/progress.ts       Server action: save a round and update missed words
+  actions/synonyms.ts       Server actions: read and star "My synonyms" groups
   api/auth/[...all]/route.ts Better Auth endpoints
   Logo.tsx, icon.svg        Logo and favicon
   styles.ts                 Shared button and link styles
