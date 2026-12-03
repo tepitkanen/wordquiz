@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { BEFORE_SIGN_IN_EVENT } from "@/lib/resume";
 import { Bi } from "./Bi";
+import { headerBtn as smallBtn, menuItem, menuPanel } from "./styles";
 
 /** Starts Google sign-in and comes back to `callbackURL` afterwards. */
 export function signInWithGoogle(callbackURL: string) {
@@ -12,11 +13,6 @@ export function signInWithGoogle(callbackURL: string) {
   window.dispatchEvent(new Event(BEFORE_SIGN_IN_EVENT));
   authClient.signIn.social({ provider: "google", callbackURL });
 }
-
-const smallBtn =
-  "min-h-10 rounded-lg border-2 border-slate-300 bg-white px-3 py-1 text-sm font-medium text-slate-900 transition-colors hover:border-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-accent-300 dark:focus-visible:outline-accent-300";
-const menuItem =
-  "block w-full rounded-md px-3 py-2 text-left text-sm font-medium text-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-accent-800 dark:text-slate-100 dark:hover:bg-slate-700 dark:focus-visible:outline-accent-300";
 
 // Sign-in state is read on the client, so pages stay static and the shell stays instant.
 export function AccountMenu() {
@@ -87,7 +83,7 @@ export function AccountMenu() {
       {open && (
         <div
           id={menuId}
-          className="absolute right-0 z-10 mt-2 min-w-44 rounded-lg border-2 border-slate-200 bg-white p-1 shadow-lg dark:border-slate-700 dark:bg-slate-800"
+          className={`${menuPanel} min-w-44`}
         >
           <Link href="/stats" className={menuItem} onClick={() => setOpen(false)}>
             <Bi fi="Tilastot" en="Stats" />

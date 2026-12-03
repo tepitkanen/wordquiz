@@ -10,6 +10,13 @@ export const SCHEME_LABELS: Record<Scheme, string> = {
   purple: "Violetti / Purple",
 };
 
+/** Fixed swatch colour per scheme (its --accent-800 in app/globals.css; keep in sync). */
+export const SCHEME_SWATCHES: Record<Scheme, string> = {
+  blue: "#1e40af",
+  green: "#047857",
+  purple: "#6d28d9",
+};
+
 /** localStorage key for the chosen scheme. */
 export const SCHEME_STORAGE_KEY = "sanavisa-scheme";
 
