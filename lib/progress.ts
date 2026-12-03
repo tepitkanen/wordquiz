@@ -4,7 +4,7 @@ import { DIRECTIONS, type Direction, type Question, type WordPair } from "./quiz
 
 // Pure progress logic, shared by the quiz (client) and the progress actions (server).
 
-/** A missed word leaves the review list after this many correct answers in a row. */
+/** A missed word leaves the review list after this many correct answers in a row (lib/db/missedWords.ts). */
 export const STREAK_TO_CLEAR = 2;
 const MAX_ANSWERS = 10;
 
@@ -29,27 +29,6 @@ export function toPair(question: Pick<Question, "prompt" | "correct">, direction
   return direction === "en-fi"
     ? { en: question.prompt, fi: question.correct }
     : { en: question.correct, fi: question.prompt };
-}
-
-type MissedState = { missCount: number; correctStreak: number };
-export type MissedUpdate =
-  | { kind: "none" }
-  | { kind: "delete" }
-  | ({ kind: "upsert" } & MissedState);
-
-/**
- * How one answer changes a word's review-list row (null = not on the list).
- * Wrong: miss count +1, streak back to 0. Right: streak +1, and the word
- * leaves the list when the streak reaches STREAK_TO_CLEAR.
- */
-export function nextMissedState(row: MissedState | null, correct: boolean): MissedUpdate {
-  if (!correct) {
-    return { kind: "upsert", missCount: (row?.missCount ?? 0) + 1, correctStreak: 0 };
-  }
-  if (!row) return { kind: "none" };
-  const correctStreak = row.correctStreak + 1;
-  if (correctStreak >= STREAK_TO_CLEAR) return { kind: "delete" };
-  return { kind: "upsert", missCount: row.missCount, correctStreak };
 }
 
 const pairKey = (p: Pick<WordPair, "en" | "fi">) => `${p.en}\u0000${p.fi}`;

@@ -1,41 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { LEVELS } from "./wordLists";
-import { levelOfPair, nextMissedState, parseRoundInput, parseSavedWordInput, toPair } from "./progress";
+import { levelOfPair, parseRoundInput, parseSavedWordInput, toPair } from "./progress";
 
 describe("toPair", () => {
   it("maps a question back to its en/fi pair in both directions", () => {
     expect(toPair({ prompt: "dog", correct: "koira" }, "en-fi")).toEqual({ en: "dog", fi: "koira" });
     expect(toPair({ prompt: "koira", correct: "dog" }, "fi-en")).toEqual({ en: "dog", fi: "koira" });
-  });
-});
-
-describe("nextMissedState", () => {
-  it("adds a newly missed word with one miss", () => {
-    expect(nextMissedState(null, false)).toEqual({ kind: "upsert", missCount: 1, correctStreak: 0 });
-  });
-
-  it("counts another miss and resets the streak", () => {
-    expect(nextMissedState({ missCount: 2, correctStreak: 1 }, false)).toEqual({
-      kind: "upsert",
-      missCount: 3,
-      correctStreak: 0,
-    });
-  });
-
-  it("raises the streak on a right answer", () => {
-    expect(nextMissedState({ missCount: 2, correctStreak: 0 }, true)).toEqual({
-      kind: "upsert",
-      missCount: 2,
-      correctStreak: 1,
-    });
-  });
-
-  it("removes the word on the second right answer in a row", () => {
-    expect(nextMissedState({ missCount: 2, correctStreak: 1 }, true)).toEqual({ kind: "delete" });
-  });
-
-  it("does nothing for a right answer to a word not on the list", () => {
-    expect(nextMissedState(null, true)).toEqual({ kind: "none" });
   });
 });
 
