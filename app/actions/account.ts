@@ -8,7 +8,7 @@ import { user } from "@/lib/db/schema";
 
 /**
  * Deletes the signed-in user. The foreign keys cascade, so their sessions,
- * Google account link, rounds and review list go with them. The client then
+ * Google account link, rounds, review list, starred words and starred synonyms go with them. The client then
  * signs out to clear the cookie. Returns false for guests.
  */
 export async function deleteMyData(): Promise<boolean> {

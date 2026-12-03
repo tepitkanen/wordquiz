@@ -54,9 +54,11 @@ export function DeleteMyData() {
     <div className="flex flex-col gap-4 rounded-xl border-2 border-red-700 p-4 dark:border-red-400">
       <p ref={confirmRef} tabIndex={-1} className="outline-none">
         <span lang="fi" className="block">
-          Tämä poistaa pysyvästi tilisi, kierroksesi, kertauslistasi ja omat sanasi.
+          Tämä poistaa pysyvästi tilisi, kierroksesi, kertauslistasi, omat sanasi ja omat synonyymisi.
         </span>
-        <span className="block">This permanently deletes your account, rounds, review list and starred words.</span>
+        <span className="block">
+          This permanently deletes your account, rounds, review list, starred words and starred synonyms.
+        </span>
       </p>
       {state === "error" && (
         <p role="alert" className="text-red-700 dark:text-red-400">

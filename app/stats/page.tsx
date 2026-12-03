@@ -78,6 +78,8 @@ async function StatsForUser({ searchParams }: Pick<PageProps<"/stats">, "searchP
   return <StatsView {...await loadStats(session.user.id)} />;
 }
 
+const MOST_MISSED = 10;
+
 async function loadStats(userId: string): Promise<StatsData> {
   const [levelRows, recentRows, missedRows, savedRows, synonymRows] = await Promise.all([
     db
@@ -113,7 +115,8 @@ async function loadStats(userId: string): Promise<StatsData> {
       .from(missedWord)
       .where(eq(missedWord.userId, userId))
       .orderBy(desc(missedWord.missCount), desc(missedWord.lastMissedAt))
-      .limit(10),
+      // A few extra, so removed words can be dropped below and 10 still remain.
+      .limit(MOST_MISSED + 10),
     db
       .select({ en: savedWord.en, fi: savedWord.fi })
       .from(savedWord)
@@ -131,7 +134,10 @@ async function loadStats(userId: string): Promise<StatsData> {
   return {
     levels: summarizeLevels(levelRows),
     recent: knownDirection(recentRows),
-    missed: knownDirection(missedRows),
+    // Words no longer in any list are left out, as in the review list.
+    missed: knownDirection(missedRows)
+      .filter((r) => levelOfPair(r))
+      .slice(0, MOST_MISSED),
     // Words no longer in any list are left out, as in the quiz.
     saved: savedRows.flatMap(({ en, fi }) => {
       const level = levelOfPair({ en, fi });
