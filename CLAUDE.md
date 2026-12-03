@@ -49,6 +49,7 @@ Run test + lint (+ build for routing/config changes) before calling work done.
 ## Testing
 - Component tests render `<Quiz direction="en-fi" />` (English UI) or `"fi-en"` (Finnish UI); `buildRound` is mocked for fixed questions.
 - `next/link` works in tests without a router mock.
+- Server action tests (`app/actions/*.test.ts`) mock `@/lib/db` with `test/fakeDb.ts`, which records every query (op, table, builder calls) and returns rows queued with `queueResult`. They also mock `@/lib/auth` and `next/headers`.
 
 ## Git
 - Commit directly to `main`; use a feature branch only for major changes. Push only when asked.
