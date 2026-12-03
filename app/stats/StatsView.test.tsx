@@ -17,7 +17,7 @@ vi.mock("@/app/actions/synonyms", () => ({
 
 import { setSavedSynonym } from "@/app/actions/synonyms";
 import { setSavedWord } from "@/app/actions/words";
-import { LEVELS } from "@/lib/levels";
+import { LEVELS } from "@/lib/wordLists";
 
 const empty = { levels: [], recent: [], missed: [], saved: [], savedSynonyms: [] };
 

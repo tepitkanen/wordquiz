@@ -7,7 +7,8 @@ import specialist from "./topics/specialist.json";
 import travel from "./topics/travel.json";
 import food from "./topics/food.json";
 import sports from "./topics/sports.json";
-import { DIFFICULTIES, FIELDS, LEVELS, TOPICS, levelFor } from "@/lib/levels";
+import { DIFFICULTIES, FIELDS, TOPICS, levelFor } from "@/lib/levels";
+import { LEVELS } from "@/lib/wordLists";
 
 type Word = { en: string; fi: string; field?: string };
 type Tiered = Record<(typeof DIFFICULTIES)[number], Word[]>;

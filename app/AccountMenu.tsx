@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { authClient } from "@/lib/auth-client";
-import { BEFORE_SIGN_IN_EVENT } from "@/lib/resume";
+import { BEFORE_SIGN_IN_EVENT } from "@/lib/events";
 import { Bi } from "./Bi";
 import { headerBtn as smallBtn, menuItem, menuPanel } from "./styles";
 

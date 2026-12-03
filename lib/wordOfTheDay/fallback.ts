@@ -1,4 +1,5 @@
-import { DIFFICULTIES, LEVELS } from "@/lib/levels";
+import { DIFFICULTIES } from "@/lib/levels";
+import { LEVELS } from "@/lib/wordLists";
 
 /** A word from the app's own lists, shown when the word-of-the-day API fails. */
 export type FallbackWord = { word: string; gloss: string; levelLabel: string };

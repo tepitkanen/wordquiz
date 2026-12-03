@@ -1,11 +1,11 @@
-import { LEVELS, type Level } from "./levels";
+import type { Level } from "./levels";
 import type { Answer } from "./progress";
 import type { Direction, Question } from "./quiz";
+import { LEVELS } from "./wordLists";
 
 // Signing in leaves the page for Google. Just before that, AccountMenu fires
-// BEFORE_SIGN_IN_EVENT; Quiz saves its round here and restores it once on return.
+// BEFORE_SIGN_IN_EVENT (lib/events.ts); Quiz saves its round here and restores it once on return.
 
-export const BEFORE_SIGN_IN_EVENT = "sanavisa:before-sign-in";
 const STORAGE_KEY = "sanavisa-resume";
 
 export type Miss = { prompt: string; chosen: string; correct: string };

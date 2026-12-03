@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { getSavedWords, setSavedWord } from "@/app/actions/words";
-import { levelOfPair, type ReviewPair } from "@/lib/progress";
+// Types only: the hook must not pull the word lists into the stats page's bundle.
+import type { ReviewPair } from "@/lib/progress";
 import type { WordPair } from "@/lib/quiz";
 
 export type SavedNotice = "full" | "failed" | null;
@@ -40,10 +41,9 @@ export function useSavedWords({ userId, initial }: { userId?: string; initial?: 
 
   const isSaved = (pair: Pick<WordPair, "en" | "fi">) => words.some((w) => same(w, pair));
 
-  function toggle(pair: Pick<WordPair, "en" | "fi">) {
-    const level = levelOfPair(pair);
-    if (!level) return;
-    const word = { en: pair.en, fi: pair.fi, level };
+  /** Stars or unstars a word. The caller supplies its level (the server looks it up again). */
+  function toggle(pair: ReviewPair) {
+    const word = { en: pair.en, fi: pair.fi, level: pair.level };
     const save = !isSaved(word);
     const add = (list: ReviewPair[]) => (list.some((w) => same(w, word)) ? list : [word, ...list]);
     const remove = (list: ReviewPair[]) => list.filter((w) => !same(w, word));

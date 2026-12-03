@@ -1,4 +1,5 @@
-import { LEVELS, type Level } from "./levels";
+import type { Level } from "./levels";
+import { LEVELS } from "./wordLists";
 import { MY_WORDS, REVIEW } from "./progress";
 import { DIRECTIONS, type Direction } from "./quiz";
 import type { UiLang } from "./strings";

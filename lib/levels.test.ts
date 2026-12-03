@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DIFFICULTIES, LEVELS, TOPICS, levelFor, parseLevel } from "./levels";
+import { DIFFICULTIES, TOPICS, levelFor, parseLevel } from "./levels";
+import { LEVELS } from "./wordLists";
 
 describe("levelFor / parseLevel", () => {
   it("uses the general list when there is no topic", () => {

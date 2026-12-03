@@ -7,7 +7,6 @@ import {
   DIFFICULTIES,
   DIFFICULTY_LABELS,
   FIELD_LABELS,
-  LEVELS,
   levelFor,
   parseLevel,
   TOPIC_LABELS,
@@ -15,10 +14,12 @@ import {
   type Difficulty,
   type Topic,
 } from "@/lib/levels";
-import { MY_WORDS, REVIEW, toPair, type Answer, type ReviewPair } from "@/lib/progress";
+import { BEFORE_SIGN_IN_EVENT } from "@/lib/events";
+import { levelOfPair, MY_WORDS, REVIEW, toPair, type Answer, type ReviewPair } from "@/lib/progress";
 import { buildReviewRound, buildRound, DIRECTION_LABELS, type Direction, type Question } from "@/lib/quiz";
-import { BEFORE_SIGN_IN_EVENT, stashRound, takeStashedRound, type Miss } from "@/lib/resume";
+import { stashRound, takeStashedRound, type Miss } from "@/lib/resume";
 import { STRINGS, uiLangFor, type UiLang } from "@/lib/strings";
+import { LEVELS } from "@/lib/wordLists";
 import { Breadcrumb } from "./Breadcrumb";
 import { StarButton } from "./StarButton";
 import { primaryBtn, secondaryBtn, toggleBase, toggleOff, toggleOn } from "./styles";
@@ -64,6 +65,11 @@ export default function Quiz({ direction }: { direction: Direction }) {
   const reviewCount = userId ? reviewPairs.length : 0;
   const myWords = useSavedWords({ userId });
   const myWordsCount = userId ? myWords.words.length : 0;
+  const toggleMyWord = (q: Question) => {
+    const pair = toPair(q, direction);
+    const wordLevel = levelOfPair(pair);
+    if (wordLevel) myWords.toggle({ ...pair, level: wordLevel });
+  };
 
   function start() {
     beginRound(buildRound(LEVELS[level].words, direction, ROUND_LENGTH), "level");
@@ -362,7 +368,7 @@ export default function Quiz({ direction }: { direction: Direction }) {
                   {userId && (
                     <StarButton
                       saved={myWords.isSaved(toPair(q, direction))}
-                      onClick={() => myWords.toggle(toPair(q, direction))}
+                      onClick={() => toggleMyWord(q)}
                       label={t.addToMyWords}
                       word={q.prompt}
                       wordLang={promptLang}
@@ -459,7 +465,7 @@ export default function Quiz({ direction }: { direction: Direction }) {
               {answered && (
                 <StarButton
                   saved={myWords.isSaved(toPair(question, direction))}
-                  onClick={() => myWords.toggle(toPair(question, direction))}
+                  onClick={() => toggleMyWord(question)}
                   label={t.addToMyWords}
                   word={question.prompt}
                   wordLang={promptLang}

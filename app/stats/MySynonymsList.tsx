@@ -1,7 +1,8 @@
 "use client";
 
 import { DIFFICULTIES, DIFFICULTY_LABELS, type Difficulty } from "@/lib/levels";
-import { SYNONYM_LANGS, type SavedSynonym, type SynonymLang } from "@/lib/synonyms";
+import { SYNONYM_LANGS, type SynonymLang } from "@/lib/synonymLangs";
+import type { SavedSynonym } from "@/lib/synonyms";
 import { Bi } from "../Bi";
 import { StarButton } from "../StarButton";
 import { useSavedSynonyms } from "../useSavedSynonyms";

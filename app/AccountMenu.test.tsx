@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { authClient } from "@/lib/auth-client";
-import { BEFORE_SIGN_IN_EVENT } from "@/lib/resume";
+import { BEFORE_SIGN_IN_EVENT } from "@/lib/events";
 import { AccountMenu } from "./AccountMenu";
 
 vi.mock("@/lib/auth-client", () => ({

@@ -1,4 +1,5 @@
-import { LEVELS, type Level } from "./levels";
+import type { Level } from "./levels";
+import { LEVELS } from "./wordLists";
 import { DIRECTIONS, type Direction, type Question, type WordPair } from "./quiz";
 
 // Pure progress logic, shared by the quiz (client) and the progress actions (server).

@@ -2,25 +2,14 @@ import fi from "@/data/synonyms/fi.json";
 import en from "@/data/synonyms/en.json";
 import { DIFFICULTIES, type Difficulty } from "./levels";
 import { shuffle, type Question } from "./quiz";
+import { isSynonymLang, SYNONYM_LANGS, type SynonymLang } from "./synonymLangs";
+
+export { isSynonymLang, SYNONYM_LANG_LABELS, SYNONYM_LANGS, type SynonymLang } from "./synonymLangs";
 
 export type PartOfSpeech = "verb" | "adj" | "noun" | "adv";
 
 /** 2–4 close synonyms. `hint` names the meaning when a word has several. */
 export type SynonymGroup = { pos: PartOfSpeech; words: string[]; hint?: string };
-
-/** A synonym quiz is in one language: Finnish words or English words. */
-export const SYNONYM_LANGS = ["fi", "en"] as const;
-export type SynonymLang = (typeof SYNONYM_LANGS)[number];
-
-export const SYNONYM_LANG_LABELS: Record<SynonymLang, string> = {
-  fi: "Suomi → suomi",
-  en: "English → English",
-};
-
-/** True if a string from the URL is a known synonym language. */
-export function isSynonymLang(s: string): s is SynonymLang {
-  return (SYNONYM_LANGS as readonly string[]).includes(s);
-}
 
 export const SYNONYMS = { fi, en } as Record<SynonymLang, Record<Difficulty, SynonymGroup[]>>;
 

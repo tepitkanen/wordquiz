@@ -1,13 +1,7 @@
-import easy from "@/data/easy.json";
-import medium from "@/data/medium.json";
-import hard from "@/data/hard.json";
-import literary from "@/data/topics/literary.json";
-import specialist from "@/data/topics/specialist.json";
-import travel from "@/data/topics/travel.json";
-import food from "@/data/topics/food.json";
-import sports from "@/data/topics/sports.json";
-import type { WordPair } from "./quiz";
 import type { UiLang } from "./strings";
+
+// Level keys and labels only: no word data, so client code can import this freely.
+// The word lists are in lib/wordLists.ts.
 
 /** Difficulty levels, shown as the first row on the start screen. */
 export const DIFFICULTIES = ["easy", "medium", "hard"] as const;
@@ -24,7 +18,7 @@ export type Field = (typeof FIELDS)[number];
 /** A word list: a general difficulty, or a topic at a difficulty ("food-medium"). */
 export type Level = Difficulty | `${Topic}-${Difficulty}`;
 
-type Label = Record<UiLang, string>;
+export type Label = Record<UiLang, string>;
 
 export const DIFFICULTY_LABELS: Record<Difficulty, Label> = {
   easy: { fi: "Helppo", en: "Easy" },
@@ -48,16 +42,6 @@ export const FIELD_LABELS: Record<Field, Label> = {
   computing: { fi: "Tietotekniikka", en: "Computing" },
 };
 
-type TieredList = Record<Difficulty, WordPair[]>;
-const TOPIC_WORDS: Record<Topic, TieredList> = {
-  literary,
-  specialist: specialist as TieredList,
-  travel,
-  food,
-  sports,
-};
-const GENERAL_WORDS: Record<Difficulty, WordPair[]> = { easy, medium, hard };
-
 export function levelFor(difficulty: Difficulty, topic: Topic | null): Level {
   return topic ? `${topic}-${difficulty}` : difficulty;
 }
@@ -69,23 +53,3 @@ export function parseLevel(level: Level): { difficulty: Difficulty; topic: Topic
     ? { difficulty: second as Difficulty, topic: first as Topic }
     : { difficulty: first as Difficulty, topic: null };
 }
-
-function buildLevels(): Record<Level, { label: Label; words: WordPair[] }> {
-  const levels = {} as Record<Level, { label: Label; words: WordPair[] }>;
-  for (const d of DIFFICULTIES) {
-    levels[d] = { label: DIFFICULTY_LABELS[d], words: GENERAL_WORDS[d] };
-    for (const t of TOPICS) {
-      levels[levelFor(d, t)] = {
-        label: {
-          fi: `${TOPIC_LABELS[t].fi} · ${DIFFICULTY_LABELS[d].fi}`,
-          en: `${TOPIC_LABELS[t].en} · ${DIFFICULTY_LABELS[d].en}`,
-        },
-        words: TOPIC_WORDS[t][d],
-      };
-    }
-  }
-  return levels;
-}
-
-/** Every word list, keyed by level, with its bilingual label. */
-export const LEVELS = buildLevels();

@@ -18,10 +18,10 @@ vi.mock("@/lib/quiz", async (importOriginal) => {
 
 import { getReviewWords, saveRound } from "@/app/actions/progress";
 import { getSavedWords, setSavedWord } from "@/app/actions/words";
-import { LEVELS } from "@/lib/levels";
+import { LEVELS } from "@/lib/wordLists";
 import { authClient } from "@/lib/auth-client";
 import { buildRound, type Direction } from "@/lib/quiz";
-import { BEFORE_SIGN_IN_EVENT } from "@/lib/resume";
+import { BEFORE_SIGN_IN_EVENT } from "@/lib/events";
 import Quiz from "./Quiz";
 
 // Question i: prompt "p{i}", fixed option order, correct answer is option 1.

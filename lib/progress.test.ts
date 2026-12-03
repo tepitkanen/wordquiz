@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LEVELS } from "./levels";
+import { LEVELS } from "./wordLists";
 import { levelOfPair, nextMissedState, parseRoundInput, parseSavedWordInput, toPair } from "./progress";
 
 describe("toPair", () => {
