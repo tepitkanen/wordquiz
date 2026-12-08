@@ -19,6 +19,7 @@ const EN_CARD = {
   definitionSource: "century",
   note: "This word comes from the Latin 'capere,' to seize.",
   example: "Well, my lord, I don't think I could be called captious.",
+  exampleSource: { title: "Lord Kilgobbin", url: "http://www.gutenberg.org/dirs/8/9/4/8941/8941-8.txt" },
   sourceUrl: "https://www.wordnik.com/words/captious",
 };
 
@@ -62,6 +63,14 @@ describe("EnglishWordCard", () => {
     expect(screen.getByText(/called captious/)).toBeInTheDocument();
   });
 
+  it("credits the example's source, linked when it has a URL", () => {
+    const { rerender } = render(<EnglishWordCard card={EN_CARD} />);
+    expect(screen.getByRole("link", { name: "Lord Kilgobbin" })).toHaveAttribute("href", EN_CARD.exampleSource.url);
+    rerender(<EnglishWordCard card={{ ...EN_CARD, exampleSource: { title: "Lord Kilgobbin" } }} />);
+    expect(screen.queryByRole("link", { name: "Lord Kilgobbin" })).not.toBeInTheDocument();
+    expect(screen.getByText(/Lord Kilgobbin/)).toBeInTheDocument();
+  });
+
   it("links the word page and shows the Powered by Wordnik logo linking to Wordnik", () => {
     render(<EnglishWordCard card={EN_CARD} />);
     expect(screen.getByRole("link", { name: "Wordnik" })).toHaveAttribute("href", EN_CARD.sourceUrl);
@@ -79,6 +88,7 @@ describe("EnglishWordCard", () => {
     expect(screen.getByText(EN_CARD.definition)).toHaveTextContent(/^Apt.*defects\.$/);
     expect(screen.queryByText(/capere/)).not.toBeInTheDocument();
     expect(screen.queryByText(/called captious/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Lord Kilgobbin/)).not.toBeInTheDocument();
   });
 
   it("shows a list word with its Finnish gloss and a note when the API failed", () => {

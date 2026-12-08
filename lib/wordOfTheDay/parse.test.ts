@@ -104,7 +104,33 @@ describe("parseWordnik", () => {
       definitionSource: "century",
       note: CAPTIOUS.note,
       example: CAPTIOUS.examples[0].text,
+      exampleSource: { title: "Lord Kilgobbin", url: CAPTIOUS.examples[0].url },
       sourceUrl: "https://www.wordnik.com/words/captious",
+    });
+  });
+
+  it("only uses an example it can credit, skipping ones with no title or link", () => {
+    const parsed = parseWordnik({
+      ...CAPTIOUS,
+      examples: [{ text: "No source." }, { text: "Credited.", title: "A Book" }],
+    })!;
+    expect(parsed.example).toBe("Credited.");
+    expect(parsed.exampleSource).toEqual({ title: "A Book" });
+  });
+
+  it("drops an example when none can be credited", () => {
+    const parsed = parseWordnik({ ...CAPTIOUS, examples: [{ text: "No source.", url: "javascript:alert(1)" }] })!;
+    expect(parsed).not.toHaveProperty("example");
+    expect(parsed).not.toHaveProperty("exampleSource");
+  });
+
+  it("names an untitled example by its link's host, and drops non-web links", () => {
+    expect(parseWordnik({ ...CAPTIOUS, examples: [{ text: "x", url: "https://www.example.com/a" }] })!.exampleSource).toEqual({
+      title: "www.example.com",
+      url: "https://www.example.com/a",
+    });
+    expect(parseWordnik({ ...CAPTIOUS, examples: [{ text: "x", title: "T", url: "javascript:alert(1)" }] })!.exampleSource).toEqual({
+      title: "T",
     });
   });
 

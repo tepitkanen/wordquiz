@@ -73,7 +73,21 @@ export function EnglishWordCard({ card }: { card: EnglishCard }) {
             {card.definitionSource && <span className={`text-sm ${muted}`}> — {card.definitionSource}</span>}
           </p>
           {card.note && <p>{card.note}</p>}
-          {card.example && <p className="italic">“{card.example}”</p>}
+          {card.example && card.exampleSource && (
+            <figure className="flex flex-col gap-1">
+              <blockquote className="italic">“{card.example}”</blockquote>
+              <figcaption className={`text-sm ${muted}`}>
+                —{" "}
+                {card.exampleSource.url ? (
+                  <a href={card.exampleSource.url} className={textLink}>
+                    {card.exampleSource.title}
+                  </a>
+                ) : (
+                  card.exampleSource.title
+                )}
+              </figcaption>
+            </figure>
+          )}
           <div className={`flex flex-wrap items-center justify-between gap-3 text-sm ${muted}`}>
             <p>
               Source:{" "}

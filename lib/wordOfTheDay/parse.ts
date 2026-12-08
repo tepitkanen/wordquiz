@@ -41,10 +41,24 @@ export type EnglishWord = {
   definitionSource?: string;
   note?: string;
   example?: string;
+  /** Where the example is quoted from; their terms forbid dropping it. Set whenever `example` is. */
+  exampleSource?: { title: string; url?: string };
   sourceUrl: string;
 };
 
 const MAX_LABEL = 40;
+const MAX_TITLE = 120;
+
+/** An http(s) URL as a string, or undefined; anything else (javascript: etc.) is dropped. */
+function webUrl(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 function record(value: unknown): Record<string, unknown> | undefined {
   return typeof value === "object" && value !== null ? (value as Record<string, unknown>) : undefined;
@@ -77,10 +91,19 @@ export function parseWordnik(json: unknown): EnglishWord | null {
   }
   if (!definition || !entry) return null;
 
+  // The first example that has both text and a source (title or link) to credit.
   let example: string | undefined;
+  let exampleSource: EnglishWord["exampleSource"];
   for (const e of Array.isArray(data.examples) ? data.examples : []) {
-    example = plainText(record(e)?.text, MAX_TEXT);
-    if (example) break;
+    const ex = record(e);
+    const exText = plainText(ex?.text, MAX_TEXT);
+    const url = webUrl(ex?.url);
+    const title = plainText(ex?.title, MAX_TITLE) ?? (url && new URL(url).hostname);
+    if (exText && title) {
+      example = exText;
+      exampleSource = { title, ...(url && { url }) };
+      break;
+    }
   }
 
   const partOfSpeech = text(entry.partOfSpeech, MAX_LABEL);
@@ -92,7 +115,7 @@ export function parseWordnik(json: unknown): EnglishWord | null {
     definition,
     ...(definitionSource && { definitionSource }),
     ...(note && { note }),
-    ...(example && { example }),
+    ...(example && { example, exampleSource }),
     sourceUrl: `https://www.wordnik.com/words/${encodeURIComponent(word)}`,
   };
 }

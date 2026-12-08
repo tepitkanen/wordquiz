@@ -75,6 +75,7 @@ describe("getEnglishWordOfTheDay", () => {
       definitionSource: "century",
       note: "From the Latin.",
       example: "He was captious.",
+      exampleSource: { title: "A book", url: "http://example.com/" },
       sourceUrl: "https://www.wordnik.com/words/captious",
     });
     expect(fetchMock).toHaveBeenCalledTimes(1);
