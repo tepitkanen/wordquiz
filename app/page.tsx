@@ -22,9 +22,8 @@ export default function Home() {
           </Link>
         </nav>
         {/* The words themselves are only on /word-of-the-day, next to their attributions. */}
-        <Link href="/word-of-the-day" className={`${secondaryBtn} flex items-center justify-between gap-3`}>
+        <Link href="/word-of-the-day" className={`${secondaryBtn} flex items-center justify-center text-center`}>
           <Bi fi="Päivän sana" en="Word of the day" />
-          <span aria-hidden="true">→</span>
         </Link>
       </div>
     </main>
