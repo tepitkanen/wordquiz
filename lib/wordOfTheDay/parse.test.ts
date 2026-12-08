@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSuomiSanakirja, SOURCE_HOME } from "./parse";
+import { parseSuomiSanakirja, parseWordnik, SOURCE_HOME } from "./parse";
 
 // wod.php response as fetched on 1.12.2026.
 const HAIKEA = {
@@ -64,5 +64,97 @@ describe("parseSuomiSanakirja", () => {
     const parsed = parseSuomiSanakirja({ ...HAIKEA, example: "", synonyms: undefined })!;
     expect(parsed).not.toHaveProperty("example");
     expect(parsed.synonyms).toEqual([]);
+  });
+});
+
+// Wordnik wordOfTheDay response as fetched on 8.12.2026 (shortened).
+const CAPTIOUS = {
+  _id: "6b0cade13041027ce61a2d91",
+  word: "captious",
+  publishDate: "2026-12-08T03:00:00.000Z",
+  contentProvider: { name: "wordnik", id: 711 },
+  note: "This word comes from the Latin 'capere,' to seize.",
+  htmlExtra: "",
+  pdd: "2026-12-08",
+  definitions: [
+    {
+      text: "Apt to notice and make much of unimportant faults or defects; disposed to find fault or raise objections; prone to cavil; difficult to please; faultfinding; touchy.",
+      partOfSpeech: "adjective",
+      source: "century",
+      note: null,
+    },
+    { text: "Capable of receiving; capacious.", partOfSpeech: "adjective", source: "century", note: null },
+  ],
+  examples: [
+    {
+      url: "http://www.gutenberg.org/dirs/8/9/4/8941/8941-8.txt",
+      text: "Well, my lord, I don't think I could be called captious for saying that the world has not gone over well with me.",
+      title: "Lord Kilgobbin",
+      id: 1161738570,
+    },
+  ],
+};
+
+describe("parseWordnik", () => {
+  it("parses a valid response, taking the first definition and example", () => {
+    expect(parseWordnik(CAPTIOUS)).toEqual({
+      word: "captious",
+      partOfSpeech: "adjective",
+      definition: CAPTIOUS.definitions[0].text,
+      definitionSource: "century",
+      note: CAPTIOUS.note,
+      example: CAPTIOUS.examples[0].text,
+      sourceUrl: "https://www.wordnik.com/words/captious",
+    });
+  });
+
+  it.each([
+    ["an unpublished date ({})", {}],
+    ["missing word", { ...CAPTIOUS, word: undefined }],
+    ["no definitions", { ...CAPTIOUS, definitions: [] }],
+    ["definitions not an array", { ...CAPTIOUS, definitions: "touchy" }],
+    ["only empty definitions", { ...CAPTIOUS, definitions: [{ text: " " }, null, 5] }],
+    ["null body", null],
+  ])("rejects %s", (_, json) => {
+    expect(parseWordnik(json)).toBeNull();
+  });
+
+  it("skips empty definitions and takes the part of speech and source from the one it uses", () => {
+    const parsed = parseWordnik({
+      ...CAPTIOUS,
+      definitions: [{ text: "", partOfSpeech: "noun" }, { text: "Second.", partOfSpeech: "verb", source: "wiktionary" }],
+    })!;
+    expect(parsed).toMatchObject({ definition: "Second.", partOfSpeech: "verb", definitionSource: "wiktionary" });
+  });
+
+  it("strips markup tags from text", () => {
+    const parsed = parseWordnik({
+      ...CAPTIOUS,
+      definitions: [{ text: "See <xref>cavil</xref>.", source: "century" }],
+      note: "<em>Latin</em> root.",
+    })!;
+    expect(parsed.definition).toBe("See cavil.");
+    expect(parsed.note).toBe("Latin root.");
+  });
+
+  it("caps overlong text", () => {
+    const parsed = parseWordnik({ ...CAPTIOUS, definitions: [{ text: "a".repeat(1000) }], note: "b".repeat(1000) })!;
+    expect(parsed.definition.length).toBeLessThanOrEqual(400);
+    expect(parsed.note!.length).toBeLessThanOrEqual(400);
+  });
+
+  it("omits optional fields that are missing or the wrong type", () => {
+    const parsed = parseWordnik({
+      word: "captious",
+      definitions: [{ text: "Touchy.", partOfSpeech: 3, source: null }],
+      note: "",
+      examples: [{ text: 7 }],
+    })!;
+    expect(parsed).toEqual({ word: "captious", definition: "Touchy.", sourceUrl: "https://www.wordnik.com/words/captious" });
+  });
+
+  it("builds the word-page link from the word, encoded, never from the response", () => {
+    const parsed = parseWordnik({ ...CAPTIOUS, word: "red herring", url: "https://evil.example/" })!;
+    expect(parsed.sourceUrl).toBe("https://www.wordnik.com/words/red%20herring");
   });
 });

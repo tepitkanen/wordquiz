@@ -32,6 +32,71 @@ function sourceUrl(value: unknown): string {
   }
 }
 
+/** A word of the day from Wordnik (https://developer.wordnik.com/), validated. */
+export type EnglishWord = {
+  word: string;
+  partOfSpeech?: string;
+  definition: string;
+  /** The definition's `source` exactly as Wordnik sends it; their terms require it unaltered. */
+  definitionSource?: string;
+  note?: string;
+  example?: string;
+  sourceUrl: string;
+};
+
+const MAX_LABEL = 40;
+
+function record(value: unknown): Record<string, unknown> | undefined {
+  return typeof value === "object" && value !== null ? (value as Record<string, unknown>) : undefined;
+}
+
+/** Like `text`, with markup such as `<xref>` removed first. */
+function plainText(value: unknown, max: number): string | undefined {
+  return typeof value === "string" ? text(value.replace(/<[^>]*>/g, ""), max) : undefined;
+}
+
+/**
+ * Turns an untrusted Wordnik wordOfTheDay response into an EnglishWord, or null if the
+ * word or a definition is missing (an unpublished date returns `{}`). The source link
+ * is built from the word, never taken from the response.
+ */
+export function parseWordnik(json: unknown): EnglishWord | null {
+  const data = record(json);
+  if (!data) return null;
+
+  const word = text(data.word, MAX_WORD);
+  if (!word) return null;
+
+  const definitions = Array.isArray(data.definitions) ? data.definitions : [];
+  let entry: Record<string, unknown> | undefined;
+  let definition: string | undefined;
+  for (const d of definitions) {
+    entry = record(d);
+    definition = plainText(entry?.text, MAX_TEXT);
+    if (definition) break;
+  }
+  if (!definition || !entry) return null;
+
+  let example: string | undefined;
+  for (const e of Array.isArray(data.examples) ? data.examples : []) {
+    example = plainText(record(e)?.text, MAX_TEXT);
+    if (example) break;
+  }
+
+  const partOfSpeech = text(entry.partOfSpeech, MAX_LABEL);
+  const definitionSource = text(entry.source, MAX_LABEL);
+  const note = plainText(data.note, MAX_TEXT);
+  return {
+    word,
+    ...(partOfSpeech && { partOfSpeech }),
+    definition,
+    ...(definitionSource && { definitionSource }),
+    ...(note && { note }),
+    ...(example && { example }),
+    sourceUrl: `https://www.wordnik.com/words/${encodeURIComponent(word)}`,
+  };
+}
+
 /**
  * Turns an untrusted wod.php response into a FinnishWord, or null if the word or
  * definition is missing. Text is only ever rendered as plain React text.

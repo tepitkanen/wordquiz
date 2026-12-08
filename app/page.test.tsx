@@ -1,19 +1,19 @@
-import { expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { expect, it } from "vitest";
+import { render, screen, within } from "@testing-library/react";
 import Home from "./page";
-
-// The teaser is an async server component that fetches; tested on its own.
-vi.mock("./WordOfTheDayTeaser", () => ({
-  WordOfTheDayTeaser: () => null,
-  TeaserPlaceholder: () => null,
-}));
 
 it("offers translations first, then synonyms", () => {
   render(<Home />);
-  const links = screen.getAllByRole("link");
+  const links = within(screen.getByRole("navigation", { name: "Visa / Quiz" })).getAllByRole("link");
   expect(links.map((l) => l.textContent)).toEqual(["Käännökset / Translations", "Synonyymit / Synonyms"]);
   expect(links[0]).toHaveAttribute("href", "/translations");
   expect(links[1]).toHaveAttribute("href", "/synonyms");
+});
+
+it("links to the word of the day page without showing the words", () => {
+  render(<Home />);
+  const link = screen.getByRole("link", { name: "Päivän sana / Word of the day" });
+  expect(link).toHaveAttribute("href", "/word-of-the-day");
 });
 
 it("shows the logo with the app name as the main heading", () => {

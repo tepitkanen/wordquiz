@@ -22,7 +22,7 @@ export function dayNumber(key: string): number {
 }
 
 /** The general lists (easy, medium, hard), in a fixed order. */
-const POOL = DIFFICULTIES.flatMap((d) => LEVELS[d].words.map((w) => ({ ...w, label: LEVELS[d].label.fi })));
+const POOL = DIFFICULTIES.flatMap((d) => LEVELS[d].words.map((w) => ({ ...w, label: LEVELS[d].label })));
 
 /** A prime that doesn't divide the pool size, so stepping by it visits every word before repeating. */
 export const STEP = 7919;
@@ -34,7 +34,17 @@ export function fallbackIndex(day: number, n: number): number {
 /** The same word for the same date key, a different one each day. */
 export function fallbackWord(key: string): FallbackWord {
   const pair = POOL[fallbackIndex(dayNumber(key), POOL.length)];
-  return { word: pair.fi, gloss: pair.en, levelLabel: pair.label };
+  return { word: pair.fi, gloss: pair.en, levelLabel: pair.label.fi };
+}
+
+/**
+ * The English card's fallback: the pair half the pool away from the Finnish pick,
+ * turned round, so the two cards never show the same pair.
+ */
+export function englishFallbackWord(key: string): FallbackWord {
+  const i = fallbackIndex(dayNumber(key), POOL.length);
+  const pair = POOL[(i + Math.floor(POOL.length / 2)) % POOL.length];
+  return { word: pair.en, gloss: pair.fi, levelLabel: pair.label.en };
 }
 
 export const FALLBACK_POOL_SIZE = POOL.length;

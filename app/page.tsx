@@ -1,9 +1,7 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { Bi } from "./Bi";
 import { Logo } from "./Logo";
-import { choiceLink } from "./styles";
-import { TeaserPlaceholder, WordOfTheDayTeaser } from "./WordOfTheDayTeaser";
+import { choiceLink, secondaryBtn } from "./styles";
 
 export default function Home() {
   return (
@@ -23,9 +21,11 @@ export default function Home() {
             <Bi fi="Synonyymit" en="Synonyms" />
           </Link>
         </nav>
-        <Suspense fallback={<TeaserPlaceholder />}>
-          <WordOfTheDayTeaser />
-        </Suspense>
+        {/* The words themselves are only on /word-of-the-day, next to their attributions. */}
+        <Link href="/word-of-the-day" className={`${secondaryBtn} flex items-center justify-between gap-3`}>
+          <Bi fi="Päivän sana" en="Word of the day" />
+          <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </main>
   );

@@ -18,7 +18,7 @@ A small multiple-choice vocabulary quiz for practising Finnish and English words
 - **Keyboard friendly** – press `1`–`4` to answer and `Enter` to continue
 - **Interface in your language** – English when practising English → Finnish, Finnish the other way round
 - **Colour schemes** – blue, green or purple, remembered between visits
-- **Päivän sana (word of the day)** – a daily Finnish word with its definition, synonyms and an example, from [Suomisanakirja.fi](https://www.suomisanakirja.fi/) (CC BY 4.0); a teaser on the front page links to its own page
+- **Päivän sana (word of the day)** – a daily Finnish word with its definition, synonyms and an example, from [Suomisanakirja.fi](https://www.suomisanakirja.fi/) (CC BY 4.0), and a daily English word with its definition, part of speech and an example, from [Wordnik](https://www.wordnik.com/); a front-page button opens the page
 - **Accessible** – focus management, `lang` attributes for correct screen-reader pronunciation, live feedback, dark mode
 
 ## Tech stack

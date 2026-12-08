@@ -1,17 +1,19 @@
 import { connection } from "next/server";
 import { cacheLife } from "next/cache";
-import { fallbackWord, helsinkiDateKey, type FallbackWord } from "./fallback";
-import { parseSuomiSanakirja, type FinnishWord } from "./parse";
+import { dayNumber, englishFallbackWord, fallbackWord, helsinkiDateKey, type FallbackWord } from "./fallback";
+import { parseSuomiSanakirja, parseWordnik, type EnglishWord, type FinnishWord } from "./parse";
 
-export type WotdCard = ({ kind: "api" } & FinnishWord) | ({ kind: "list" } & FallbackWord);
+export type FinnishCard = ({ kind: "api" } & FinnishWord) | ({ kind: "list" } & FallbackWord);
+export type EnglishCard = ({ kind: "api" } & EnglishWord) | ({ kind: "list" } & FallbackWord);
 
 const WOD_URL = "https://www.suomisanakirja.fi/wod.php";
+const WORDNIK_URL = "https://api.wordnik.com/v4/words.json/wordOfTheDay";
 
 /**
  * Today's Finnish word of the day (server only). Never throws: if the API fails,
  * it returns a word from the app's own lists instead.
  */
-export async function getFinnishWordOfTheDay(): Promise<WotdCard> {
+export async function getFinnishWordOfTheDay(): Promise<FinnishCard> {
   // Wait for a real request, so the build doesn't bake in the build day's word.
   await connection();
   const dateKey = helsinkiDateKey(new Date());
@@ -35,4 +37,52 @@ async function fetchFinnishWord(dateKey: string): Promise<FinnishWord> {
   const word = parseSuomiSanakirja(await res.json());
   if (!word) throw new Error("bad wod.php response");
   return word;
+}
+
+/**
+ * Today's English word of the day from Wordnik (server only). Never throws: without
+ * WORDNIK_API_KEY, or if the API fails, it returns a word from the app's own lists.
+ */
+export async function getEnglishWordOfTheDay(): Promise<EnglishCard> {
+  await connection();
+  const dateKey = helsinkiDateKey(new Date());
+  if (!process.env.WORDNIK_API_KEY) return { kind: "list", ...englishFallbackWord(dateKey) };
+  try {
+    return { kind: "api", ...(await fetchEnglishWord(dateKey)) };
+  } catch {
+    return { kind: "list", ...englishFallbackWord(dateKey) };
+  }
+}
+
+/**
+ * Wordnik's terms allow only transient caching of data formatted for display, so this
+ * caches the parsed word (never the raw response) for about an hour. Wordnik publishes
+ * at 05:00 Helsinki time; before that, today's date returns `{}`, so it shows the
+ * previous day's word until the hourly refresh picks up the new one.
+ */
+async function fetchEnglishWord(dateKey: string): Promise<EnglishWord> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 3600, expire: 7200 });
+  return (await fetchWordnik(dateKey)) ?? (await fetchWordnik(previousDay(dateKey))) ?? fail("no Wordnik word");
+}
+
+/** One Wordnik call. The key stays out of every error message. */
+async function fetchWordnik(date: string): Promise<EnglishWord | null> {
+  const url = `${WORDNIK_URL}?date=${date}&api_key=${encodeURIComponent(process.env.WORDNIK_API_KEY ?? "")}`;
+  let res: Response;
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(3000) });
+  } catch {
+    throw new Error("Wordnik request failed");
+  }
+  if (!res.ok) throw new Error(`Wordnik ${res.status}`);
+  return parseWordnik(await res.json().catch(() => null));
+}
+
+function previousDay(dateKey: string): string {
+  return new Date((dayNumber(dateKey) - 1) * 86_400_000).toISOString().slice(0, 10);
+}
+
+function fail(message: string): never {
+  throw new Error(message);
 }
