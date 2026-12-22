@@ -55,12 +55,15 @@ export async function getEnglishWordOfTheDay(): Promise<EnglishCard> {
 }
 
 /**
- * Not cached: Wordnik's terms (2(e)) allow only "session-based caching", and whether a
- * shared server cache counts is unclear, so every page view calls Wordnik. Wordnik
+ * Caches the parsed word (never the raw response) for at most an hour, shared by all
+ * visitors: Wordnik confirmed by email (2026-12) that this is allowed under their terms
+ * (2(e)). Don't cache the raw response or raise `expire` above an hour. Wordnik
  * publishes at 05:00 Helsinki time; before that, today's date returns `{}`, so it
- * shows the previous day's word.
+ * shows the previous day's word until a refresh picks up the new one.
  */
 async function fetchEnglishWord(dateKey: string): Promise<EnglishWord> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 1800, expire: 3600 });
   return (await fetchWordnik(dateKey)) ?? (await fetchWordnik(previousDay(dateKey))) ?? fail("no Wordnik word");
 }
 
